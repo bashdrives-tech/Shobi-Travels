@@ -13,1768 +13,2486 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Shobi Travels | Coimbatore Local & Outstation Taxi Services</title>
-    
-    <meta name="description" content="Secure professional intercity drop taxis and local point-to-point rides in Coimbatore. Transparent mileage calculations and verified drivers with Shobi Travels.">
+    <meta name="description" content="Coimbatore local and outstation taxi booking service with transparent fare calculation and verified fleet options.">
     <meta name="keywords" content="Coimbatore drop taxi, outstation cab, intercity taxi, one way drop taxi, airport transfer Coimbatore, Shobi Travels">
-    
-    <!-- Modern Sans-Serif Font for fast loading & professional corporate look -->
+    <meta property="og:title" content="Shobi Travels">
+    <meta property="og:description" content="Coimbatore local and outstation taxi booking service with transparent fare calculation and verified fleet options.">
+    <meta property="og:type" content="website">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <style>
         :root {
-            --slate-900: #0f172a;
-            --slate-800: #1e293b;
-            --slate-700: #334155;
-            --slate-600: #475569;
-            --slate-100: #f1f5f9;
-            --slate-50: #f8fafc;
-            --primary-red: #dc2626; /* Premium Red */
-            --primary-red-hover: #b91c1c; /* Crimson Red Hover */
-            --glow-red: rgba(220, 38, 38, 0.15);
-            --emerald-600: #059669;
-            --emerald-700: #047857;
-            --white: #ffffff;
-            --radius-lg: 24px;
-            --radius-md: 16px;
+            --bg-canvas: #0b0f17;
+            --bg-surface: #121722;
+            --bg-surface-elevated: #171e2c;
+            --bg-input: #192130;
+            --border-hairline: rgba(255, 255, 255, 0.08);
+            --border-subtle: rgba(255, 255, 255, 0.14);
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --crimson: #dc2626;
+            --crimson-bright: #ef4444;
+            --crimson-hover: #b91c1c;
+            --crimson-glow: rgba(220, 38, 38, 0.22);
+            --emerald: #059669;
+            --emerald-hover: #047857;
+            --radius-lg: 18px;
+            --radius-md: 12px;
             --radius-sm: 8px;
-            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
-            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -4px rgba(0, 0, 0, 0.05);
+            --container-max: 1200px;
+            --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        * { 
-            margin: 0; 
-            padding: 0; 
-            box-sizing: border-box; 
-            font-family: 'Plus Jakarta Sans', sans-serif; 
+        *, *::before, *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
         }
-        
-        body { 
-            background-color: var(--slate-50); 
-            color: var(--slate-800); 
-            line-height: 1.6;
+
+        html {
+            scroll-behavior: smooth;
+            color-scheme: dark;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+            background-color: var(--bg-canvas);
+            color: var(--text-primary);
+            line-height: 1.55;
             -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
         }
-        
-        .app-wrapper {
+
+        .container {
             width: 100%;
-            max-width: 1100px;
+            max-width: var(--container-max);
             margin: 0 auto;
-            padding: 0 20px;
-            position: relative;
+            padding: 0 24px;
         }
 
-        /* HEADER */
-        header {
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center;
-            padding: 16px 24px; 
-            background: rgba(255, 255, 255, 0.95); 
-            backdrop-filter: blur(12px); 
-            -webkit-backdrop-filter: blur(12px);
-            border: 1px solid rgba(220, 38, 38, 0.12);
-            border-radius: var(--radius-md);
-            position: sticky; 
-            top: 15px;
-            z-index: 1000;
-            box-shadow: var(--shadow-md);
-            margin-top: 15px;
-        }
-        .logo { 
-            display: flex; 
-            align-items: center; 
-            gap: 10px; 
-            font-weight: 800; 
-            font-size: 1.1rem; 
-            color: var(--slate-900);
-            letter-spacing: -0.02em; 
-        }
-        .logo-icon { 
-            background: var(--primary-red); 
-            color: var(--white); 
-            width: 36px; 
-            height: 36px;
-            display: flex; 
-            align-items: center; 
-            justify-content: center;
-            border-radius: var(--radius-sm); 
-        }
-        .logo-icon svg { 
-            width: 20px; 
-            height: 20px; 
-        }
-        
-        /* SUBTLE CALL CTA BREATHING ANIMATION */
-        @keyframes headerCallBreath {
-            0% {
-                transform: scale(1);
-                box-shadow: 0 0 4px var(--glow-red);
-            }
-            50% {
-                transform: scale(1.02);
-                box-shadow: 0 0 12px rgba(220, 38, 38, 0.35);
-            }
-            100% {
-                transform: scale(1);
-                box-shadow: 0 0 4px var(--glow-red);
-            }
+        .text-crimson {
+            color: var(--crimson-bright);
         }
 
-        .header-actions { 
-            display: flex; 
-            gap: 12px; 
-            align-items: center;
-            position: relative;
-        }
-        .header-call-cta {
-            display: flex;
-            flex-direction: column;
-            align-items: flex-end;
-            text-align: right;
-            text-decoration: none;
-            padding: 6px 14px;
-            background: var(--white);
-            border: 1.5px solid var(--primary-red);
-            border-radius: var(--radius-sm);
-            animation: headerCallBreath 3s infinite ease-in-out;
-            transition: all 0.2s;
-        }
-        .header-call-cta:hover {
-            border-color: var(--primary-red-hover);
-            background-color: rgba(220, 38, 38, 0.02);
-        }
-        .header-call-label {
-            font-size: 0.62rem;
-            font-weight: 800;
-            color: var(--primary-red);
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            margin-bottom: 1px;
-        }
-        .header-call-number {
-            font-size: 0.9rem;
-            font-weight: 800;
-            color: var(--slate-900);
+        .tabular {
+            font-variant-numeric: tabular-nums;
         }
 
-        .btn-menu { 
-            width: 40px;
-            height: 40px;
-            border-radius: var(--radius-sm);
-            border: 1px solid rgba(220, 38, 38, 0.15);
-            background: var(--slate-50); 
-            color: var(--slate-800); 
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            font-size: 1.25rem;
-            font-weight: 700;
-            transition: all 0.2s;
-        }
-        .btn-menu:hover {
-            background-color: var(--slate-100);
-        }
-        .btn-menu:active { 
-            transform: scale(0.95); 
+        :focus-visible {
+            outline: 2px solid var(--crimson-bright);
+            outline-offset: 2px;
         }
 
-        /* THREE-DOT DROPDOWN MENU */
-        .dropdown-menu {
-            display: none;
-            position: absolute;
-            top: 48px;
-            right: 0;
-            background: var(--white);
-            border: 1px solid rgba(15, 23, 42, 0.08);
-            border-radius: var(--radius-sm);
-            box-shadow: var(--shadow-lg);
-            width: 200px;
-            z-index: 1010;
-            overflow: hidden;
-        }
-        .dropdown-menu.active {
-            display: block;
-        }
-        .dropdown-item {
-            display: block;
-            width: 100%;
-            padding: 12px 16px;
-            text-align: left;
-            background: none;
-            border: none;
-            font-size: 0.85rem;
-            font-weight: 600;
-            color: var(--slate-700);
-            cursor: pointer;
-            transition: background 0.2s;
-        }
-        .dropdown-item:hover {
-            background: var(--slate-100);
-            color: var(--primary-red);
-        }
-
-        /* COMPLIANCE MODALS */
-        .modal-overlay {
-            display: none;
-            position: fixed;
+        /* =========================================================
+           1. HEADER / TOP BAR (3-Zone Contract)
+        ========================================================= */
+        .site-header {
+            position: sticky;
             top: 0;
+            z-index: 1000;
+            background: rgba(11, 15, 23, 0.86);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 32px;
+            height: 74px;
+        }
+
+        .brand-logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            color: var(--text-primary);
+            font-weight: 800;
+            font-size: 1.25rem;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .brand-mark {
+            width: 38px;
+            height: 24px;
+            flex-shrink: 0;
+        }
+
+        .brand-wordmark {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 5px;
+        }
+
+        .brand-wordmark .accent {
+            color: var(--crimson-bright);
+        }
+
+        .main-nav {
+            display: flex;
+            align-items: center;
+            gap: 28px;
+        }
+
+        .nav-link {
+            position: relative;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            padding: 6px 0;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: color 180ms var(--ease-out);
+        }
+
+        .nav-link::after {
+            content: "";
+            position: absolute;
             left: 0;
+            right: 0;
+            bottom: -2px;
+            height: 2px;
+            background: var(--crimson-bright);
+            border-radius: 2px;
+            transform: scaleX(0);
+            transform-origin: center;
+            transition: transform 200ms var(--ease-out);
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--text-primary);
+        }
+
+        .nav-link.active::after,
+        .nav-link:hover::after {
+            transform: scaleX(1);
+        }
+
+        .header-cta-wrap {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-shrink: 0;
+        }
+
+        .header-phone-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1.5px solid var(--crimson);
+            background: rgba(220, 38, 38, 0.08);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+        }
+
+        .header-phone-btn:hover {
+            background: var(--crimson);
+            border-color: var(--crimson);
+            transform: translateY(-1px);
+        }
+
+        .header-phone-btn svg {
+            width: 16px;
+            height: 16px;
+            color: var(--crimson-bright);
+            transition: color 180ms var(--ease-out);
+        }
+
+        .header-phone-btn:hover svg {
+            color: var(--text-primary);
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            align-items: center;
+            justify-content: center;
+            width: 42px;
+            height: 42px;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface);
+            color: var(--text-primary);
+            cursor: pointer;
+        }
+
+        .mobile-nav-drawer {
+            display: none;
+            flex-direction: column;
+            gap: 4px;
+            padding: 12px 24px 20px;
+            background: var(--bg-surface);
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .mobile-nav-drawer.open {
+            display: flex;
+        }
+
+        .mobile-nav-drawer a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 600;
+            padding: 10px 0;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .mobile-nav-drawer a:last-child {
+            border-bottom: none;
+        }
+
+        /* =========================================================
+           2. HERO BANNER + INTEGRATED BOOKING CONSOLE
+        ========================================================= */
+        .hero-wrapper {
+            position: relative;
+            overflow: hidden;
+            padding-top: 52px;
+            padding-bottom: 44px;
+            background-color: var(--bg-canvas);
+        }
+
+        .hero-backdrop {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-backdrop img {
             width: 100%;
             height: 100%;
-            background: rgba(15, 23, 42, 0.6);
-            backdrop-filter: blur(4px);
-            z-index: 2000;
-            justify-content: center;
-            align-items: center;
-            padding: 20px;
+            object-fit: cover;
+            object-position: 75% 42%;
+            display: block;
+            opacity: 0.92;
         }
-        .modal-overlay.active {
-            display: flex;
+
+        .hero-scrim {
+            position: absolute;
+            inset: 0;
+            background:
+                linear-gradient(90deg, #0b0f17 0%, rgba(11, 15, 23, 0.92) 34%, rgba(11, 15, 23, 0.54) 60%, rgba(11, 15, 23, 0.16) 88%, rgba(11, 15, 23, 0.55) 100%),
+                linear-gradient(180deg, rgba(11, 15, 23, 0.52) 0%, rgba(11, 15, 23, 0.1) 28%, rgba(11, 15, 23, 0.55) 75%, #0b0f17 100%);
         }
-        .modal-container {
-            background: var(--white);
-            border-radius: var(--radius-lg);
-            width: 100%;
-            max-width: 600px;
-            max-height: 80vh;
-            overflow-y: auto;
-            padding: 32px;
+
+        .hero-content {
             position: relative;
-            box-shadow: var(--shadow-lg);
-        }
-        .modal-close-btn {
-            position: absolute;
-            top: 20px;
-            right: 20px;
-            background: var(--slate-100);
-            border: none;
-            width: 32px;
-            height: 32px;
-            border-radius: 50%;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-weight: bold;
-            color: var(--slate-800);
-        }
-        .modal-title {
-            font-size: 1.35rem;
-            font-weight: 800;
-            color: var(--slate-900);
-            margin-bottom: 16px;
-            border-bottom: 2px solid var(--slate-100);
-            padding-bottom: 10px;
-        }
-        .modal-body {
-            font-size: 0.85rem;
-            color: var(--slate-600);
-            line-height: 1.6;
-        }
-        .modal-body h4 {
-            font-size: 0.95rem;
-            color: var(--slate-900);
-            margin: 16px 0 6px 0;
-            font-weight: 700;
-        }
-        .modal-body p {
-            margin-bottom: 12px;
-        }
-
-        /* HERO SECTION */
-        .hero { 
-            padding: 60px 0 40px 0; 
-            text-align: center; 
-        }
-        .badge { 
-            display: inline-block; 
-            border: 1px solid rgba(220, 38, 38, 0.15); 
-            color: var(--primary-red); 
-            padding: 6px 14px; 
-            border-radius: 30px; 
-            font-size: 0.72rem; 
-            font-weight: 700; 
-            letter-spacing: 0.05em; 
-            margin-bottom: 20px; 
-            background: rgba(220, 38, 38, 0.04); 
-        }
-        .hero h1 { 
-            font-size: 2.3rem; 
-            font-weight: 800; 
-            line-height: 1.2; 
-            margin-bottom: 16px; 
-            color: var(--slate-900);
-            letter-spacing: -0.03em;
-        }
-        .hero h1 span { 
-            color: var(--primary-red); 
-        }
-        .hero p { 
-            color: var(--slate-600); 
-            font-size: 0.95rem; 
-            line-height: 1.6; 
-            max-width: 640px; 
-            margin: 0 auto;
-        }
-
-        /* PRIMARY LAYOUT CONTAINER */
-        .main-grid {
-            display: grid;
-            grid-template-columns: 1.2fr 0.8fr;
-            gap: 30px;
-            margin-bottom: 60px;
-            align-items: start;
-        }
-
-        /* BOOKING WIDGET */
-        .booking-widget { 
-            background: var(--white); 
-            border-radius: var(--radius-lg); 
-            padding: 30px 24px; 
-            color: var(--slate-900); 
-            box-shadow: var(--shadow-lg); 
-            border: 1px solid rgba(220, 38, 38, 0.06);
-        }
-        
-        .tabs-container {
-            display: flex;
-            flex-direction: column;
-            gap: 8px;
-            margin-bottom: 24px;
-        }
-        .tabs { 
-            display: flex; 
-            background: var(--slate-100); 
-            border-radius: var(--radius-sm); 
-            padding: 4px; 
-            gap: 4px; 
-        }
-        .tab { 
-            flex: 1; 
-            text-align: center; 
-            padding: 10px 6px; 
-            font-size: 0.75rem; 
-            font-weight: 700; 
-            cursor: pointer; 
-            border-radius: 6px; 
-            color: var(--slate-600); 
-            text-transform: uppercase; 
-            transition: all 0.2s ease; 
-            letter-spacing: 0.02em;
-        }
-        .tab.active { 
-            background: var(--white); 
-            color: var(--primary-red); 
-            box-shadow: var(--shadow-md); 
-        }
-        
-        .input-group { 
-            margin-bottom: 18px; 
-            position: relative; 
-        }
-        .input-group label { 
-            display: flex; 
-            align-items: center; 
-            gap: 6px; 
-            font-size: 0.72rem; 
-            color: var(--slate-600); 
-            font-weight: 700; 
-            margin-bottom: 6px; 
-            text-transform: uppercase; 
-            letter-spacing: 0.02em;
-        }
-        .input-field { 
-            width: 100%; 
-            background: var(--slate-50); 
-            border: 1px solid rgba(15, 23, 42, 0.12); 
-            padding: 14px 45px 14px 14px; 
-            border-radius: var(--radius-sm); 
-            font-size: 0.9rem; 
-            font-weight: 500; 
-            color: var(--slate-900); 
-            outline: none; 
-            transition: all 0.2s;
-        }
-        .input-field:focus {
-            background: var(--white);
-            border-color: var(--primary-red);
-            box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.12);
-        }
-        .input-row { 
-            display: flex; 
-            gap: 15px; 
-        }
-        .input-row .input-group { 
-            flex: 1; 
-        }
-        
-        /* GPS Locator Icon Inside Input */
-        .gps-btn {
-            position: absolute;
-            right: 12px;
-            bottom: 10px;
-            background: none;
-            border: none;
-            color: var(--slate-600);
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 28px;
-            height: 28px;
-            border-radius: 50%;
-            transition: all 0.2s;
-        }
-        .gps-btn:hover {
-            color: var(--primary-red);
-            background: rgba(220, 38, 38, 0.05);
-        }
-
-        .fleet-header { 
-            font-size: 0.72rem; 
-            color: var(--slate-600); 
-            font-weight: 700; 
-            margin-top: 20px; 
-            margin-bottom: 12px; 
-            text-transform: uppercase; 
-            letter-spacing: 0.02em; 
-        }
-        .fleet-grid { 
-            display: grid; 
-            grid-template-columns: 1fr 1fr; 
-            gap: 12px; 
-            margin-bottom: 20px; 
-        }
-        
-        .fleet-card { 
-            border: 1px solid rgba(15, 23, 42, 0.08); 
-            background: var(--white); 
-            border-radius: var(--radius-md); 
-            padding: 16px 10px; 
-            text-align: center; 
-            cursor: pointer; 
-            transition: all 0.2s ease; 
-        }
-        .fleet-card.selected { 
-            border-color: var(--primary-red); 
-            background: rgba(220, 38, 38, 0.02); 
-        }
-        .fleet-card.full-width { 
-            grid-column: span 2; 
-            display: flex; 
-            align-items: center; 
-            text-align: left; 
-            padding: 12px 16px; 
-            gap: 12px; 
-        }
-        .fleet-card img { 
-            height: 32px; 
-            object-fit: contain; 
-            margin-bottom: 6px; 
-        }
-        .fleet-card.full-width img { 
-            height: 32px; 
-            margin-bottom: 0; 
-        }
-        .fleet-card.full-width .fleet-info-block { 
-            flex: 1; 
-            display: flex; 
-            justify-content: space-between; 
-            align-items: center; 
-        }
-        .fleet-title { 
-            font-size: 0.72rem; 
-            font-weight: 700; 
-            color: var(--slate-900); 
-            margin-bottom: 2px; 
-            text-transform: uppercase; 
-            line-height: 1.3; 
-        }
-        .fleet-card.selected .fleet-title { 
-            color: var(--primary-red); 
-        }
-        .fleet-price { 
-            font-size: 0.68rem; 
-            color: var(--slate-600); 
-            font-weight: 600; 
-        }
-
-        /* CALCULATOR UI */
-        .fare-result-box { 
-            display: none; 
-            background: var(--slate-50); 
-            border: 1px solid rgba(220, 38, 38, 0.12); 
-            border-radius: var(--radius-md); 
-            padding: 16px; 
-            margin-bottom: 20px; 
-            text-align: center; 
-        }
-        .fare-result-box h4 { 
-            font-size: 0.72rem; 
-            color: var(--slate-600); 
-            text-transform: uppercase; 
-            font-weight: 700; 
-            margin-bottom: 4px; 
-        }
-        .fare-result-box h2 { 
-            font-size: 1.8rem; 
-            font-weight: 800; 
-            color: var(--slate-900); 
-            margin-bottom: 4px; 
-            line-height: 1.1; 
-        }
-        .fare-result-box p { 
-            font-size: 0.72rem; 
-            color: var(--slate-600); 
-            font-weight: 500; 
-        }
-
-        /* ACTION BUTTONS */
-        .booking-cta-row {
-            display: flex; 
-            gap: 12px; 
-            align-items: center; 
-            margin-top: 20px;
-        }
-        .btn-quote { 
-            border: none; 
-            padding: 14px 20px; 
-            border-radius: var(--radius-sm); 
-            font-size: 0.85rem; 
-            font-weight: 700; 
-            cursor: pointer; 
-            transition: all 0.2s; 
-            text-transform: uppercase; 
-        }
-        .btn-calc { 
-            background: var(--primary-red); 
-            color: var(--white); 
-            flex: 1; 
-        }
-        .btn-calc:hover { 
-            background: var(--primary-red-hover); 
-            transform: translateY(-1px); 
-        }
-        .btn-wa { 
-            background: var(--emerald-600); 
-            color: var(--white); 
-            display: none; 
-            flex: 1; 
-        }
-        .btn-wa:hover { 
-            background: var(--emerald-700); 
-            transform: translateY(-1px); 
-        }
-        .btn-quote:active { 
-            transform: scale(0.98); 
-        }
-        
-        .btn-whatsapp-circular {
-            width: 48px; 
-            height: 48px; 
-            background: var(--emerald-600); 
-            color: var(--white); 
-            border: none; 
-            border-radius: var(--radius-sm); 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            cursor: pointer; 
-            transition: all 0.2s; 
-            text-decoration: none; 
-            box-shadow: 0 4px 10px rgba(5, 150, 105, 0.15); 
-            flex-shrink: 0;
-        }
-        .btn-whatsapp-circular:hover { 
-            background: var(--emerald-700); 
-            transform: translateY(-1px); 
-        }
-        .btn-whatsapp-circular svg { 
-            width: 22px; 
-            height: 22px; 
-            fill: var(--white); 
-        }
-
-        /* SIDE PANEL DETAILS */
-        .details-panel {
-            display: flex;
-            flex-direction: column;
-            gap: 24px;
-        }
-
-        .highlight-card {
-            background: var(--white);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid rgba(220, 38, 38, 0.05);
-        }
-        .highlight-card h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--slate-900);
-            margin-bottom: 8px;
-            display: flex;
-            align-items: center;
-            gap: 8px;
-        }
-        .highlight-card p {
-            font-size: 0.85rem;
-            color: var(--slate-600);
-            line-height: 1.5;
-        }
-
-        /* OUR FLEET SHOWCASE */
-        .fleet-showcase { 
-            background-color: var(--white); 
-            padding: 48px 0; 
-            border-top: 1px solid var(--slate-100);
-            border-bottom: 1px solid var(--slate-100);
-        }
-        .showcase-header { 
-            text-align: center; 
-            margin-bottom: 32px; 
-        }
-        .showcase-header h2 { 
-            font-size: 1.8rem; 
-            font-weight: 800; 
-            color: var(--slate-900); 
-            letter-spacing: -0.02em;
-        }
-        .showcase-header p { 
-            font-size: 0.9rem; 
-            color: var(--slate-600); 
-        }
-        
-        .elite-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-            gap: 24px;
-        }
-        .elite-card {
-            background: var(--white);
-            border: 1px solid rgba(220, 38, 38, 0.08);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            position: relative;
-            box-shadow: var(--shadow-md);
-            display: flex;
-            flex-direction: column;
-            gap: 16px;
-        }
-        .elite-badge {
-            position: absolute;
-            top: 20px;
-            left: 20px;
-            background: var(--slate-900);
-            color: var(--white);
-            padding: 4px 10px;
-            border-radius: 4px;
-            font-size: 0.65rem;
-            font-weight: 700;
-            text-transform: uppercase;
             z-index: 2;
         }
-        .elite-img-box {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            padding: 10px;
-            min-height: 120px;
-        }
-        .elite-img-box img {
-            max-width: 80%;
-            height: auto;
-            max-height: 100px;
-            object-fit: contain;
-        }
-        .elite-meta-row {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-end;
-            border-top: 1px solid var(--slate-100);
-            padding-top: 14px;
-        }
-        .elite-info-side {
-            display: flex;
-            flex-direction: column;
-            gap: 2px;
-        }
-        .elite-title {
-            font-size: 0.95rem;
-            font-weight: 800;
-            color: var(--slate-900);
-            line-height: 1.25;
-            text-transform: uppercase;
-        }
-        .elite-sub {
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-        .elite-verified {
-            font-size: 0.62rem;
-            font-weight: 700;
-            color: var(--slate-600);
-            text-transform: uppercase;
-        }
-        .elite-price-side {
-            text-align: right;
-        }
-        .elite-price-val {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--primary-red); 
-            line-height: 1;
-        }
-        .elite-price-val span {
-            font-size: 0.72rem;
-            font-weight: 600;
-            color: var(--slate-600);
-        }
-        .elite-price-lbl {
-            font-size: 0.55rem;
-            font-weight: 700;
-            color: var(--slate-600);
-            text-transform: uppercase;
-        }
-        .elite-actions-row {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 12px;
-        }
-        .elite-btn {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 12px 10px;
-            font-size: 0.75rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            text-decoration: none;
-            border-radius: var(--radius-sm);
-            transition: all 0.2s;
-            cursor: pointer;
-        }
-        .elite-btn-details {
-            background: transparent;
-            border: 1px solid rgba(15, 23, 42, 0.15);
-            color: var(--slate-900);
-        }
-        .elite-btn-details:hover {
-            background: var(--slate-100);
-        }
-        .elite-btn-book {
-            background: var(--primary-red);
-            border: none;
-            color: var(--white);
-        }
-        .elite-btn-book:hover {
-            background: var(--primary-red-hover);
+
+        .hero-copy {
+            max-width: 580px;
+            margin-bottom: 44px;
         }
 
-        /* TRANSPARENT BILLING DETAILS & SURCHARGES */
-        .billing-transparency {
-            padding: 48px 0;
-            background-color: var(--slate-50);
-        }
-        .billing-grid {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 24px;
-        }
-        .billing-card {
-            background: var(--white);
-            border-radius: var(--radius-lg);
-            padding: 24px;
-            box-shadow: var(--shadow-md);
-            border: 1px solid rgba(220, 38, 38, 0.05);
-        }
-        .billing-card-icon {
-            width: 40px;
-            height: 40px;
-            background: rgba(220, 38, 38, 0.05);
-            border-radius: var(--radius-sm);
-            display: flex;
+        .hero-location {
+            display: inline-flex;
             align-items: center;
-            justify-content: center;
-            color: var(--primary-red);
-            font-size: 1.2rem;
+            gap: 8px;
+            font-size: 0.92rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 14px;
+            letter-spacing: 0.01em;
+        }
+
+        .hero-location svg {
+            width: 16px;
+            height: 16px;
+            color: var(--crimson-bright);
+            flex-shrink: 0;
+        }
+
+        .hero-title {
+            font-size: clamp(2.45rem, 4.8vw, 3.9rem);
+            font-weight: 800;
+            line-height: 1.08;
+            letter-spacing: -0.03em;
+            color: var(--text-primary);
+            margin-bottom: 18px;
+            text-wrap: balance;
+        }
+
+        .hero-services-line {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 10px;
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 24px;
+        }
+
+        .hero-services-line .sep {
+            color: rgba(255, 255, 255, 0.25);
+        }
+
+        .hero-trust-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 26px;
+        }
+
+        .trust-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .trust-item svg {
+            width: 20px;
+            height: 20px;
+            color: var(--crimson-bright);
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           3. HORIZONTAL FARE CALCULATOR BAR
+        ========================================================= */
+        .booking-console {
+            background: rgba(16, 21, 31, 0.92);
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            box-shadow: 0 24px 54px rgba(0, 0, 0, 0.55);
+        }
+
+        .trip-tabs-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
             margin-bottom: 16px;
         }
-        .billing-card h3 {
-            font-size: 1.1rem;
-            font-weight: 700;
-            color: var(--slate-900);
-            margin-bottom: 8px;
-            text-transform: uppercase;
-        }
-        .billing-card p {
-            font-size: 0.85rem;
-            color: var(--slate-600);
-            line-height: 1.5;
-        }
 
-        /* SMART TRAVEL INFO */
-        .smart-travel-section {
-            background-color: var(--white);
-            padding: 48px 0;
-        }
-        .smart-content h2 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--slate-900);
-            margin-bottom: 12px;
-            text-align: center;
-            letter-spacing: -0.02em;
-        }
-        .smart-desc {
-            font-size: 0.9rem;
-            color: var(--slate-600);
-            text-align: center;
-            max-width: 600px;
-            margin: 0 auto 32px auto;
-        }
-        .check-list {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 24px;
-        }
-        .check-item {
-            display: flex;
-            gap: 12px;
-            align-items: flex-start;
-        }
-        .check-icon {
-            flex-shrink: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .check-content h4 {
-            font-size: 0.95rem;
-            font-weight: 700;
-            color: var(--slate-900);
-            margin-bottom: 4px;
-        }
-        .check-content p {
-            font-size: 0.82rem;
-            color: var(--slate-600);
-            line-height: 1.4;
-        }
-
-        /* BOTTOM RESERVE BOX */
-        .reserve-section {
-            background: var(--slate-900);
-            border-radius: var(--radius-lg);
-            padding: 48px 24px;
-            text-align: center;
-            margin: 40px 0;
-        }
-        .reserve-section h2 {
-            font-size: 1.8rem;
-            font-weight: 800;
-            color: var(--white);
-            letter-spacing: -0.02em;
-        }
-        .reserve-section p {
-            font-size: 0.9rem;
-            color: var(--slate-600);
-            margin: 12px 0 24px 0;
-            max-width: 480px;
-            margin-left: auto;
-            margin-right: auto;
-        }
-        .reserve-btn {
-            background: var(--primary-red);
-            color: var(--white);
-            padding: 14px 28px;
-            border-radius: var(--radius-sm);
-            font-weight: 700;
-            font-size: 0.85rem;
-            text-transform: uppercase;
-            text-decoration: none;
+        .trip-tab {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: all 0.2s;
-            border: none;
+            padding: 10px 20px;
+            min-height: 42px;
+            border-radius: 10px;
+            border: 1px solid var(--border-hairline);
+            background: var(--bg-surface-elevated);
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 600;
             cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            transition: background-color 180ms var(--ease-out), color 180ms var(--ease-out), border-color 180ms var(--ease-out), transform 150ms var(--ease-out);
         }
-        .reserve-btn:hover {
-            background: var(--primary-red-hover);
+
+        .trip-tab svg {
+            width: 17px;
+            height: 17px;
+            flex-shrink: 0;
+        }
+
+        .trip-tab:hover {
+            color: var(--text-primary);
+            border-color: var(--border-subtle);
+            background: #1e2637;
+        }
+
+        .trip-tab.active {
+            background: var(--crimson);
+            border-color: var(--crimson);
+            color: #ffffff;
+            box-shadow: 0 6px 18px rgba(220, 38, 38, 0.35);
+        }
+
+        .booking-inputs-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 1.2fr 0.95fr 0.95fr auto;
+            gap: 12px;
+            align-items: stretch;
+        }
+
+        .field-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: var(--bg-input);
+            border: 1px solid var(--border-hairline);
+            border-radius: 10px;
+            padding: 10px 14px;
+            min-height: 58px;
+            transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+        }
+
+        .field-box:focus-within {
+            border-color: var(--crimson-bright);
+            background: #1e2738;
+        }
+
+        .field-icon {
+            color: var(--text-muted);
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        .field-content {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .field-label {
+            font-size: 0.72rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+            margin-bottom: 2px;
+            letter-spacing: 0.01em;
+        }
+
+        .field-control {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.88rem;
+            font-weight: 500;
+            outline: none;
+            text-overflow: ellipsis;
+        }
+
+        .field-control::placeholder {
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        select.field-control {
+            cursor: pointer;
+            appearance: none;
+            padding-right: 18px;
+        }
+
+        select.field-control option {
+            background: #131823;
+            color: var(--text-primary);
+        }
+
+        .select-caret {
+            position: absolute;
+            right: 12px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .gps-detect-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+            border: none;
+            background: rgba(255, 255, 255, 0.05);
+            color: var(--text-muted);
+            cursor: pointer;
+            flex-shrink: 0;
+            transition: color 160ms var(--ease-out), background-color 160ms var(--ease-out);
+        }
+
+        .gps-detect-btn:hover {
+            color: var(--crimson-bright);
+            background: rgba(220, 38, 38, 0.14);
+        }
+
+        .btn-calculate {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 0 24px;
+            min-height: 58px;
+            border-radius: 10px;
+            border: none;
+            background: var(--crimson);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.92rem;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+            flex-shrink: 0;
+            box-shadow: 0 8px 20px rgba(220, 38, 38, 0.28);
+            transition: background-color 180ms var(--ease-out), transform 150ms var(--ease-out);
+        }
+
+        .btn-calculate:hover {
+            background: var(--crimson-hover);
             transform: translateY(-1px);
         }
 
-        /* FOOTER */
-        footer {
-            background-color: var(--slate-900);
-            color: var(--slate-600);
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
-            padding: 40px 0;
-            border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+        .btn-calculate:active {
+            transform: scale(0.98);
         }
-        .footer-grid {
+
+        .btn-calculate svg {
+            width: 18px;
+            height: 18px;
+            flex-shrink: 0;
+        }
+
+        /* Secondary Round-Trip & Time Sub-Row */
+        .extra-schedule-row {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-            gap: 30px;
-            padding-bottom: 30px;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 12px;
+            margin-top: 12px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border-hairline);
         }
-        .footer-logo {
-            color: var(--white);
+
+        .extra-schedule-row.compact-time {
+            grid-template-columns: minmax(220px, 280px) 1fr;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Inline Feedback & Fare Output */
+        .booking-alert {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-top: 14px;
+            padding: 12px 16px;
+            border-radius: 10px;
+            background: rgba(220, 38, 38, 0.12);
+            border: 1px solid rgba(239, 68, 68, 0.35);
+            color: #fecaca;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .booking-alert.visible {
+            display: flex;
+        }
+
+        .manual-km-box {
+            display: none;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 12px;
+            margin-top: 14px;
+            padding: 14px 16px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid var(--border-subtle);
+        }
+
+        .manual-km-box.visible {
+            display: flex;
+        }
+
+        .manual-km-box input {
+            width: 120px;
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-canvas);
+            color: var(--text-primary);
+            font-family: inherit;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .manual-km-btn {
+            padding: 9px 16px;
+            border-radius: 8px;
+            border: none;
+            background: var(--crimson);
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 0.82rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+        .fare-result-bar {
+            display: none;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 18px;
+            margin-top: 16px;
+            padding: 18px 20px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.12), rgba(16, 21, 31, 0.95));
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .fare-result-bar.visible {
+            display: flex;
+        }
+
+        .fare-summary-left {
+            display: flex;
+            flex-direction: column;
+            gap: 3px;
+        }
+
+        .fare-eyebrow {
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .fare-figure {
+            font-size: 1.9rem;
             font-weight: 800;
-            font-size: 1.1rem;
-            margin-bottom: 12px;
+            color: var(--text-primary);
+            line-height: 1.1;
+        }
+
+        .fare-breakdown {
+            font-size: 0.84rem;
+            color: var(--text-secondary);
+        }
+
+        .fare-actions-right {
             display: flex;
             align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .btn-whatsapp-confirm {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
             gap: 8px;
-        }
-        .footer-text {
-            font-size: 0.8rem;
-            line-height: 1.5;
-        }
-        .footer-title {
-            color: var(--white);
-            font-size: 0.85rem;
+            padding: 12px 22px;
+            border-radius: 10px;
+            background: var(--emerald);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
             font-weight: 700;
-            text-transform: uppercase;
-            margin-bottom: 12px;
-            letter-spacing: 0.02em;
+            white-space: nowrap;
+            transition: background-color 180ms var(--ease-out), transform 150ms var(--ease-out);
         }
-        .footer-links {
+
+        .btn-whatsapp-confirm:hover {
+            background: var(--emerald-hover);
+            transform: translateY(-1px);
+        }
+
+        .btn-whatsapp-confirm svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+
+        .btn-reset-quote {
+            padding: 12px 16px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-secondary);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: color 160ms var(--ease-out), border-color 160ms var(--ease-out);
+        }
+
+        .btn-reset-quote:hover {
+            color: var(--text-primary);
+            border-color: var(--text-secondary);
+        }
+
+        /* =========================================================
+           4. OUR FLEET SECTION (3-Column Showcase Matching Mockup)
+        ========================================================= */
+        .fleet-section {
+            padding: 56px 0 72px;
+        }
+
+        .section-heading-block {
+            margin-bottom: 28px;
+        }
+
+        .section-heading {
+            font-size: clamp(1.75rem, 3vw, 2.35rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+            text-wrap: balance;
+        }
+
+        .section-subtext {
+            font-size: 0.96rem;
+            color: var(--text-muted);
+        }
+
+        .fleet-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 22px;
+        }
+
+        .vehicle-card {
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            background: linear-gradient(180deg, #161b26 0%, #10141d 100%);
+            border: 1px solid var(--border-hairline);
+            border-bottom: 3px solid transparent;
+            border-radius: 16px;
+            padding: 22px 22px 20px;
+            cursor: pointer;
+            overflow: hidden;
+            transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
+        }
+
+        .vehicle-card::before {
+            content: "";
+            position: absolute;
+            top: -10%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 85%;
+            height: 62%;
+            background: radial-gradient(ellipse at center, rgba(220, 38, 38, 0.16) 0%, rgba(220, 38, 38, 0) 70%);
+            pointer-events: none;
+            opacity: 0.65;
+            transition: opacity 200ms var(--ease-out);
+        }
+
+        .vehicle-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--border-subtle);
+            border-bottom-color: var(--crimson);
+        }
+
+        .vehicle-card.selected {
+            border-color: rgba(220, 38, 38, 0.35);
+            border-bottom: 3px solid var(--crimson-bright);
+            box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+        }
+
+        .vehicle-card.selected::before {
+            opacity: 1;
+        }
+
+        .vehicle-visual {
+            position: relative;
+            z-index: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 168px;
+            margin-bottom: 14px;
+        }
+
+        .vehicle-visual img {
+            max-width: 92%;
+            max-height: 156px;
+            object-fit: contain;
+            filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.55));
+            transition: transform 250ms var(--ease-out);
+        }
+
+        .vehicle-card:hover .vehicle-visual img {
+            transform: scale(1.03);
+        }
+
+        .vehicle-info {
+            position: relative;
+            z-index: 1;
+        }
+
+        .vehicle-header-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 4px;
+        }
+
+        .vehicle-name {
+            font-size: 1.25rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            letter-spacing: -0.01em;
+        }
+
+        .vehicle-rate {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--crimson-bright);
+            white-space: nowrap;
+        }
+
+        .vehicle-models {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            margin-bottom: 16px;
+        }
+
+        .vehicle-specs {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 18px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-hairline);
+            font-size: 0.84rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .spec-item {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            white-space: nowrap;
+        }
+
+        .spec-item svg {
+            width: 15px;
+            height: 15px;
+            color: var(--text-muted);
+            flex-shrink: 0;
+        }
+
+        /* =========================================================
+           5. SERVICES & TRANSPARENT TARIFF SECTION
+        ========================================================= */
+        .services-section {
+            padding: 72px 0;
+            border-top: 1px solid var(--border-hairline);
+            background: #0e131d;
+        }
+
+        .services-layout {
+            display: grid;
+            grid-template-columns: 1fr 1.35fr;
+            gap: 48px;
+            align-items: start;
+        }
+
+        .services-intro p {
+            color: var(--text-secondary);
+            font-size: 0.98rem;
+            margin-top: 12px;
+            margin-bottom: 24px;
+            max-width: 44ch;
+        }
+
+        .proof-stats-row {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .proof-stat-val {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            line-height: 1.2;
+        }
+
+        .proof-stat-lbl {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .editorial-service-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editorial-service-row {
+            display: grid;
+            grid-template-columns: 56px 1fr auto;
+            gap: 18px;
+            align-items: start;
+            padding: 20px 0;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .editorial-service-row:first-child {
+            padding-top: 4px;
+        }
+
+        .editorial-service-row:last-child {
+            border-bottom: none;
+        }
+
+        .service-num {
+            font-size: 0.9rem;
+            font-weight: 700;
+            color: var(--crimson-bright);
+            padding-top: 3px;
+        }
+
+        .service-body h3 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 5px;
+        }
+
+        .service-body p {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .service-action-link {
+            color: var(--text-secondary);
+            font-size: 0.82rem;
+            font-weight: 600;
+            text-decoration: none;
+            white-space: nowrap;
+            padding-top: 4px;
+            transition: color 160ms var(--ease-out);
+        }
+
+        .service-action-link:hover {
+            color: var(--crimson-bright);
+        }
+
+        /* =========================================================
+           6. BILLING TRANSPARENCY & ABOUT SECTION
+        ========================================================= */
+        .about-section {
+            padding: 72px 0;
+            border-top: 1px solid var(--border-hairline);
+        }
+
+        .billing-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 28px;
+        }
+
+        .policy-card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+            padding: 28px;
+        }
+
+        .policy-card h3 {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 10px;
+        }
+
+        .policy-card p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+        }
+
+        .standards-strip {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+            margin-top: 24px;
+        }
+
+        .standard-item {
+            padding: 24px;
+            background: var(--bg-surface);
+            border: 1px solid var(--border-hairline);
+            border-radius: var(--radius-md);
+        }
+
+        .standard-item h4 {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .standard-item p {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* =========================================================
+           7. CONTACT CTA BANNER & FOOTER
+        ========================================================= */
+        .contact-section {
+            padding: 24px 0 72px;
+        }
+
+        .contact-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 24px;
+            background: linear-gradient(125deg, #161c29 0%, #10141d 100%);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 40px 44px;
+        }
+
+        .contact-banner h2 {
+            font-size: clamp(1.5rem, 2.8vw, 2rem);
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .contact-banner p {
+            font-size: 0.95rem;
+            color: var(--text-muted);
+            max-width: 52ch;
+        }
+
+        .contact-cta-group {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary-red {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 24px;
+            border-radius: 10px;
+            background: var(--crimson);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 700;
+            white-space: nowrap;
+            transition: background-color 180ms var(--ease-out);
+        }
+
+        .btn-primary-red:hover {
+            background: var(--crimson-hover);
+        }
+
+        .btn-outline-dark {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 13px 22px;
+            border-radius: 10px;
+            border: 1px solid var(--border-subtle);
+            background: transparent;
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            white-space: nowrap;
+            transition: border-color 180ms var(--ease-out), background-color 180ms var(--ease-out);
+        }
+
+        .btn-outline-dark:hover {
+            border-color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.04);
+        }
+
+        .site-footer {
+            border-top: 1px solid var(--border-hairline);
+            background: #080b11;
+            padding: 48px 0 36px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr;
+            gap: 36px;
+            padding-bottom: 32px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .footer-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 12px;
+            max-width: 42ch;
+            line-height: 1.6;
+        }
+
+        .footer-col-title {
+            font-size: 0.86rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 14px;
+        }
+
+        .footer-link-list {
             list-style: none;
             display: flex;
             flex-direction: column;
-            gap: 8px;
+            gap: 10px;
         }
-        .footer-links button, .footer-links a {
-            color: var(--slate-600);
+
+        .footer-link-list button,
+        .footer-link-list a {
             background: none;
             border: none;
-            text-align: left;
-            text-decoration: none;
-            font-size: 0.8rem;
-            transition: color 0.2s;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 500;
             cursor: pointer;
-            font-weight: 600;
+            text-decoration: none;
+            text-align: left;
+            transition: color 160ms var(--ease-out);
         }
-        .footer-links button:hover, .footer-links a:hover {
-            color: var(--white);
+
+        .footer-link-list button:hover,
+        .footer-link-list a:hover {
+            color: var(--text-primary);
         }
-        .footer-copyright {
-            text-align: center;
-            font-size: 0.75rem;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+
+        .footer-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
             padding-top: 24px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
         }
 
-        /* STICKY BOTTOM ACTIONS */
-        .fixed-bottom { 
-            position: fixed; 
-            bottom: 15px; 
-            left: 50%;
-            transform: translateX(-50%);
-            width: calc(100% - 30px);
-            max-width: 480px; 
-            background: rgba(255, 255, 255, 0.95); 
-            backdrop-filter: blur(12px);
-            -webkit-backdrop-filter: blur(12px);
-            padding: 8px 12px; 
-            display: flex; 
-            gap: 10px; 
-            border-radius: var(--radius-md);
-            border: 1px solid rgba(220, 38, 38, 0.12);
-            box-shadow: 0 10px 25px rgba(0,0,0,0.08); 
-            z-index: 1000; 
-        }
-        .btn-main-call, .btn-main-whatsapp { 
-            flex: 1; 
-            border: none; 
-            border-radius: var(--radius-sm); 
-            font-size: 0.75rem; 
-            font-weight: 700; 
-            display: flex; 
-            justify-content: center; 
-            align-items: center; 
-            gap: 6px; 
-            cursor: pointer; 
-            text-decoration: none; 
-            padding: 12px 6px;
-            transition: all 0.2s;
-            letter-spacing: 0.02em;
-            text-transform: uppercase;
-        }
-        .btn-main-call {
-            background: var(--slate-900); 
-            color: var(--white); 
-        }
-        .btn-main-call:hover { 
-            background: var(--slate-800); 
-        }
-        .btn-main-whatsapp {
-            background: var(--emerald-600); 
-            color: var(--white); 
-        }
-        .btn-main-whatsapp:hover { 
-            background: var(--emerald-700); 
+        /* =========================================================
+           8. MODALS (Dark Theme Preserving Compliance Disclosures)
+        ========================================================= */
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(5, 8, 14, 0.78);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
         }
 
-        /* RESPONSIVE LAYOUT adjustments */
-        @media (max-width: 768px) {
-            .main-grid {
+        .modal-overlay.active {
+            display: flex;
+        }
+
+        .modal-container {
+            position: relative;
+            width: 100%;
+            max-width: 620px;
+            max-height: 82vh;
+            overflow-y: auto;
+            background: #131823;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 32px;
+            color: var(--text-primary);
+            box-shadow: 0 28px 60px rgba(0, 0, 0, 0.65);
+        }
+
+        .modal-close-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--border-subtle);
+            background: var(--bg-surface-elevated);
+            color: var(--text-primary);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-close-btn:hover {
+            background: var(--crimson);
+            border-color: var(--crimson);
+        }
+
+        .modal-title {
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            padding-bottom: 12px;
+            margin-bottom: 18px;
+            border-bottom: 1px solid var(--border-hairline);
+        }
+
+        .modal-body {
+            font-size: 0.88rem;
+            color: var(--text-secondary);
+            line-height: 1.65;
+        }
+
+        .modal-body h4 {
+            font-size: 0.95rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin: 18px 0 6px;
+        }
+
+        .modal-body p {
+            margin-bottom: 12px;
+        }
+
+        /* =========================================================
+           9. MOBILE STICKY BAR (<15% Viewport Height)
+        ========================================================= */
+        .mobile-sticky-bar {
+            display: none;
+        }
+
+        /* =========================================================
+           10. RESPONSIVE BREAKPOINTS
+        ========================================================= */
+        @media (max-width: 1080px) {
+            .booking-inputs-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .btn-calculate {
+                grid-column: span 2;
+            }
+            .fleet-cards-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+            .services-layout {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media (max-width: 860px) {
+            .main-nav {
+                display: none;
+            }
+            .mobile-menu-toggle {
+                display: inline-flex;
+            }
+            .standards-strip,
+            .billing-cards-grid,
+            .footer-grid {
                 grid-template-columns: 1fr;
             }
+        }
+
+        @media (max-width: 768px) {
             body {
-                padding-bottom: 80px; 
+                padding-bottom: 68px;
             }
-            .hero h1 {
-                font-size: 1.8rem;
+            .header-inner {
+                height: 64px;
+                gap: 12px;
+            }
+            .header-phone-btn {
+                padding: 8px 14px;
+                font-size: 0.82rem;
+            }
+            .hero-wrapper {
+                padding-top: 32px;
+                padding-bottom: 32px;
+            }
+            .hero-backdrop img {
+                object-position: 78% 30%;
+                opacity: 0.55;
+            }
+            .hero-scrim {
+                background:
+                    linear-gradient(180deg, rgba(11, 15, 23, 0.72) 0%, rgba(11, 15, 23, 0.82) 55%, #0b0f17 100%);
+            }
+            .booking-inputs-grid {
+                grid-template-columns: 1fr;
+            }
+            .btn-calculate {
+                grid-column: span 1;
+                width: 100%;
+            }
+            .extra-schedule-row,
+            .extra-schedule-row.compact-time {
+                grid-template-columns: 1fr;
+            }
+            .fleet-cards-grid {
+                grid-template-columns: 1fr;
+            }
+            .editorial-service-row {
+                grid-template-columns: 40px 1fr;
+            }
+            .service-action-link {
+                grid-column: 2;
+            }
+            .contact-banner {
+                padding: 28px 24px;
+            }
+            .mobile-sticky-bar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 1000;
+                display: flex;
+                gap: 10px;
+                padding: 10px 14px;
+                background: rgba(11, 15, 23, 0.95);
+                backdrop-filter: blur(12px);
+                border-top: 1px solid var(--border-hairline);
+            }
+            .mobile-sticky-btn {
+                flex: 1;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 8px;
+                height: 44px;
+                border-radius: 8px;
+                font-size: 0.85rem;
+                font-weight: 700;
+                text-decoration: none;
+                color: #ffffff;
+            }
+            .mobile-sticky-call {
+                background: var(--crimson);
+            }
+            .mobile-sticky-wa {
+                background: var(--emerald);
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                transition-duration: 0.01ms !important;
+                animation-duration: 0.01ms !important;
+                scroll-behavior: auto !important;
             }
         }
     </style>
 </head>
-<body>
+<body id="top">
 
-<div class="app-wrapper">
-
-    <!-- Header Block featuring the requested call CTA container -->
-    <header>
-        <div class="logo">
-            <div class="logo-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm11 0c-.83 0-1.5-.67-1.5-1s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 10l1.5-4.5h11L19 10H5z"/>
+    <!-- HEADER (3-Zone Top Bar) -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <a href="#top" class="brand-logo" aria-label="Shobi Travels Home">
+                <svg class="brand-mark" viewBox="0 0 64 32" fill="none" aria-hidden="true">
+                    <path d="M4 23C14 14 25 8 38 8C47 8 54 12 60 18" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+                    <path d="M16 18C23 13 31 11 40 12C45 12.6 50 15 54 19" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round" opacity="0.8"/>
                 </svg>
-            </div>
-            SHOBI TRAVELS
-        </div>
-        <div class="header-actions">
-            <!-- Animated call element linking direct cellular dial -->
-            <a href="tel:+918870918674" class="header-call-cta" aria-label="Click here to call Shobi Travels">
-                <span class="header-call-label">Click Here To Call</span>
-                <span class="header-call-number">+91 88709 18674</span>
+                <span class="brand-wordmark">SHOBI <span class="accent">TRAVELS</span></span>
             </a>
-            
-            <!-- Three-Dot Compliance Menu Button -->
-            <button class="icon-btn btn-menu" onclick="toggleThreeDotMenu(event)" aria-label="Open information menu" aria-haspopup="true">⋮</button>
-            
-            <!-- Absolute Popover Dropdown Containing All Policies & FAQs -->
-            <div class="dropdown-menu" id="threeDotDropdown">
-                <button class="dropdown-item" onclick="openModal('faqModal')">Frequently Asked Questions</button>
-                <button class="dropdown-item" onclick="openModal('privacyModal')">Privacy Policy</button>
-                <button class="dropdown-item" onclick="openModal('cancellationModal')">Cancellation Policy</button>
-                <button class="dropdown-item" onclick="openModal('termsModal')">Terms of Service</button>
-            </div>
-        </div>
-    </header>
 
-    <!-- NEW COMPLIANT HERO SECTION -->
-    <section class="hero" id="booking-anchor">
-        <div class="badge">Coimbatore Local & Intercity Taxi Service</div>
-        <h1>Travel Across Coimbatore <br><span>With Confidence</span></h1>
-        <p>Instant local rides and comfortable outstation drops with transparent pricing.</p>
-    </section>
+            <nav class="main-nav" aria-label="Primary Navigation">
+                <a href="#top" class="nav-link active">Home</a>
+                <a href="#services" class="nav-link">Services</a>
+                <a href="#fleet" class="nav-link">Fleet</a>
+                <a href="#calculator" class="nav-link">Fare Calculator</a>
+                <a href="#about" class="nav-link">About</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </nav>
 
-    <!-- MAIN TWO-COLUMN BOOKING AND DETAILS INTERFACE -->
-    <div class="main-grid">
-        
-        <!-- COLUMN 1: BOOKING WIDGET -->
-        <section class="booking-widget" aria-label="Booking interface">
-            <input type="hidden" id="active-trip-type" value="COIMBATORE LOCAL">
-
-            <!-- Tab Layout (Unified horizontal block to ensure clean flow) -->
-            <div class="tabs-container">
-                <div class="tabs main-tabs">
-                    <div class="tab active" onclick="switchMainTab(this, 'local')">COIMBATORE LOCAL</div>
-                    <div class="tab" onclick="switchMainTab(this, 'oneway')">ONE WAY</div>
-                </div>
-                <div class="tabs main-tabs">
-                    <div class="tab" onclick="switchMainTab(this, 'roundtrip')">ROUND TRIP</div>
-                    <div class="tab" onclick="switchMainTab(this, 'hourly')">HOURLY RENTALS</div>
-                </div>
-            </div>
-
-            <!-- PRESERVED BOOKING INTERACTIVE INPUTS -->
-            <div class="input-group">
-                <label id="pickup-label" for="pickup-input">📍 Local Pickup (Coimbatore)</label>
-                <input type="text" id="pickup-input" class="input-field" placeholder="Enter pickup address" oninput="resetFareUI()">
-                <!-- Geolocation trigger -->
-                <button class="gps-btn" onclick="getCurrentLocation()" type="button" title="Detect location">
-                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"></circle><circle cx="12" cy="12" r="3"></circle>
-                        <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
-                        <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+            <div class="header-cta-wrap">
+                <a href="tel:+918870918674" class="header-phone-btn" aria-label="Call Shobi Travels at 88709 18674">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.79 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
+                    </svg>
+                    <span>88709 18674</span>
+                </a>
+                <button type="button" class="mobile-menu-toggle" aria-label="Toggle navigation menu" aria-expanded="false" onclick="toggleMobileNav()">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+                        <line x1="3" y1="6" x2="21" y2="6"/>
+                        <line x1="3" y1="12" x2="21" y2="12"/>
+                        <line x1="3" y1="18" x2="21" y2="18"/>
                     </svg>
                 </button>
             </div>
+        </div>
 
-            <div class="input-group" id="drop-location-group">
-                <label id="drop-label" for="drop-input">🔺 Local Drop</label>
-                <input type="text" id="drop-input" class="input-field" placeholder="Enter drop address" oninput="resetFareUI()">
-                
-                <select id="hours-input" class="input-field" style="display:none;" onchange="resetFareUI()">
-                    <option value="3">3 Hours (30 KM Included)</option>
-                    <option value="4">4 Hours (40 KM Included)</option>
-                    <option value="5">5 Hours (50 KM Included)</option>
-                    <option value="6">6 Hours (60 KM Included)</option>
-                    <option value="8">8 Hours (80 KM Included)</option>
-                    <option value="10">10 Hours (100 KM Included)</option>
-                    <option value="12">12 Hours (120 KM Included)</option>
-                </select>
+        <nav class="mobile-nav-drawer" id="mobileNavDrawer" aria-label="Mobile Navigation">
+            <a href="#top" onclick="closeMobileNav()">Home</a>
+            <a href="#services" onclick="closeMobileNav()">Services</a>
+            <a href="#fleet" onclick="closeMobileNav()">Fleet</a>
+            <a href="#calculator" onclick="closeMobileNav()">Fare Calculator</a>
+            <a href="#about" onclick="closeMobileNav()">About</a>
+            <a href="#contact" onclick="closeMobileNav()">Contact</a>
+        </nav>
+    </header>
+
+    <!-- HERO SECTION + INTEGRATED HORIZONTAL FARE CALCULATOR -->
+    <section class="hero-wrapper" id="booking-anchor">
+        <div class="hero-backdrop" aria-hidden="true">
+            <img src="/src/assets/images/hero_coimbatore_sedan_1797093653874.jpg" alt="" referrerpolicy="no-referrer">
+            <div class="hero-scrim"></div>
+        </div>
+
+        <div class="container hero-content">
+            <div class="hero-copy">
+                <div class="hero-location">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                        <circle cx="12" cy="10" r="3"/>
+                    </svg>
+                    <span>Taxi Service in Coimbatore</span>
+                </div>
+
+                <h1 class="hero-title">Your Journey.<br>Our <span class="text-crimson">Priority.</span></h1>
+
+                <div class="hero-services-line">
+                    <span>Local</span>
+                    <span class="sep" aria-hidden="true">|</span>
+                    <span>Outstation</span>
+                    <span class="sep" aria-hidden="true">|</span>
+                    <span>Airport</span>
+                    <span class="sep" aria-hidden="true">|</span>
+                    <span>One Way</span>
+                    <span class="sep" aria-hidden="true">|</span>
+                    <span>Hourly Rental</span>
+                </div>
+
+                <div class="hero-trust-row">
+                    <div class="trust-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                            <path d="m9 12 2 2 4-4"/>
+                        </svg>
+                        <span>Verified Drivers</span>
+                    </div>
+                    <div class="trust-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                            <circle cx="7" cy="17" r="2"/>
+                            <path d="M9 17h6"/>
+                            <circle cx="17" cy="17" r="2"/>
+                        </svg>
+                        <span>Comfortable Cabs</span>
+                    </div>
+                    <div class="trust-item">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>24/7 Support</span>
+                    </div>
+                </div>
             </div>
 
-            <div class="input-row">
-                <div class="input-group">
-                    <label for="date-input">📅 Pickup Date</label>
-                    <input type="date" id="date-input" class="input-field" onchange="resetFareUI()">
+            <!-- HORIZONTAL BOOKING & FARE CALCULATOR BAR -->
+            <div class="booking-console" id="calculator" aria-label="Taxi Fare Calculator">
+                <input type="hidden" id="active-trip-type" value="COIMBATORE LOCAL">
+
+                <div class="trip-tabs-row" role="tablist" aria-label="Trip Type">
+                    <button type="button" class="trip-tab active" role="tab" aria-selected="true" onclick="switchMainTab(this, 'local')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                            <circle cx="7" cy="17" r="2"/>
+                            <circle cx="17" cy="17" r="2"/>
+                        </svg>
+                        <span>Local</span>
+                    </button>
+
+                    <button type="button" class="trip-tab" role="tab" aria-selected="false" onclick="switchMainTab(this, 'oneway')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="m17 2 4 4-4 4"/>
+                            <path d="M3 11v-1a4 4 0 0 1 4-4h14"/>
+                            <path d="m7 22-4-4 4-4"/>
+                            <path d="M21 13v1a4 4 0 0 1-4 4H3"/>
+                        </svg>
+                        <span>One Way</span>
+                    </button>
+
+                    <button type="button" class="trip-tab" role="tab" aria-selected="false" onclick="switchMainTab(this, 'roundtrip')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/>
+                            <path d="M3 3v5h5"/>
+                            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/>
+                            <path d="M16 16h5v5"/>
+                        </svg>
+                        <span>Round Trip</span>
+                    </button>
+
+                    <button type="button" class="trip-tab" role="tab" aria-selected="false" onclick="switchMainTab(this, 'hourly')">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <span>Hourly Rental</span>
+                    </button>
                 </div>
-                <div class="input-group">
-                    <label for="time-input">🕒 Pickup Time</label>
-                    <input type="time" id="time-input" class="input-field" onchange="resetFareUI()">
+
+                <div class="booking-inputs-grid">
+                    <!-- Pickup Location -->
+                    <div class="field-box">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <div class="field-content">
+                            <label class="field-label" id="pickup-label" for="pickup-input">Pickup Location</label>
+                            <input type="text" id="pickup-input" class="field-control" placeholder="Enter pickup location" oninput="resetFareUI()">
+                        </div>
+                        <button type="button" class="gps-detect-btn" onclick="getCurrentLocation()" title="Use current GPS location" aria-label="Detect current pickup location">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <circle cx="12" cy="12" r="3"/>
+                                <line x1="12" y1="2" x2="12" y2="5"/>
+                                <line x1="12" y1="19" x2="12" y2="22"/>
+                                <line x1="2" y1="12" x2="5" y2="12"/>
+                                <line x1="19" y1="12" x2="22" y2="12"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                    <!-- Drop Location OR Hourly Duration -->
+                    <div class="field-box" id="drop-location-group">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/>
+                            <circle cx="12" cy="10" r="3"/>
+                        </svg>
+                        <div class="field-content">
+                            <label class="field-label" id="drop-label" for="drop-input">Drop Location</label>
+                            <input type="text" id="drop-input" class="field-control" placeholder="Enter drop location" oninput="resetFareUI()">
+                            <select id="hours-input" class="field-control hidden" onchange="resetFareUI()" aria-label="Rental duration">
+                                <option value="3">3 Hours (30 KM Included)</option>
+                                <option value="4">4 Hours (40 KM Included)</option>
+                                <option value="5">5 Hours (50 KM Included)</option>
+                                <option value="6">6 Hours (60 KM Included)</option>
+                                <option value="8">8 Hours (80 KM Included)</option>
+                                <option value="10">10 Hours (100 KM Included)</option>
+                                <option value="12">12 Hours (120 KM Included)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Travel Date -->
+                    <div class="field-box">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <div class="field-content">
+                            <label class="field-label" for="date-input">Travel Date</label>
+                            <input type="date" id="date-input" class="field-control" onchange="resetFareUI()">
+                        </div>
+                    </div>
+
+                    <!-- Vehicle Select -->
+                    <div class="field-box">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/>
+                            <circle cx="7" cy="17" r="2"/>
+                            <circle cx="17" cy="17" r="2"/>
+                        </svg>
+                        <div class="field-content">
+                            <label class="field-label" for="vehicle-select">Vehicle</label>
+                            <select id="vehicle-select" class="field-control" onchange="syncVehicleFromSelect(this.value)">
+                                <option value="Prime Sedan">Sedan / Mini (City Tariff)</option>
+                                <option value="Comfort SUV">SUV (City Tariff)</option>
+                                <option value="Premium SUV">Premium SUV (City Tariff)</option>
+                            </select>
+                        </div>
+                        <svg class="select-caret" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <polyline points="6 9 12 15 18 9"/>
+                        </svg>
+                    </div>
+
+                    <!-- Calculate Fare CTA -->
+                    <button type="button" class="btn-calculate" id="btn-calculate" onclick="calculateFare()">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="4" y="2" width="16" height="20" rx="2"/>
+                            <line x1="8" y1="6" x2="16" y2="6"/>
+                            <line x1="8" y1="10" x2="8" y2="10.01"/>
+                            <line x1="12" y1="10" x2="12" y2="10.01"/>
+                            <line x1="16" y1="10" x2="16" y2="10.01"/>
+                            <line x1="8" y1="14" x2="8" y2="14.01"/>
+                            <line x1="12" y1="14" x2="12" y2="14.01"/>
+                            <line x1="16" y1="14" x2="16" y2="14.01"/>
+                            <line x1="8" y1="18" x2="8" y2="18.01"/>
+                            <line x1="12" y1="18" x2="16" y2="18"/>
+                        </svg>
+                        <span>Calculate Fare</span>
+                    </button>
+                </div>
+
+                <!-- Round Trip Return Schedule & Pickup Time -->
+                <div class="extra-schedule-row hidden" id="return-time-row">
+                    <div class="field-box">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <div class="field-content">
+                            <label class="field-label" for="time-input">Pickup Time</label>
+                            <input type="time" id="time-input" class="field-control" onchange="resetFareUI()">
+                        </div>
+                    </div>
+                    <div class="field-box">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"/>
+                            <line x1="16" y1="2" x2="16" y2="6"/>
+                            <line x1="8" y1="2" x2="8" y2="6"/>
+                            <line x1="3" y1="10" x2="21" y2="10"/>
+                        </svg>
+                        <div class="field-content">
+                            <label class="field-label text-crimson" for="return-date-input">Return Date</label>
+                            <input type="date" id="return-date-input" class="field-control" onchange="resetFareUI()">
+                        </div>
+                    </div>
+                    <div class="field-box">
+                        <svg class="field-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <circle cx="12" cy="12" r="10"/>
+                            <polyline points="12 6 12 12 16 14"/>
+                        </svg>
+                        <div class="field-content">
+                            <label class="field-label text-crimson" for="return-time-input">Return Time</label>
+                            <input type="time" id="return-time-input" class="field-control" onchange="resetFareUI()">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Inline Validation Banner -->
+                <div class="booking-alert" id="booking-alert" role="alert">
+                    <span id="booking-alert-text"></span>
+                    <button type="button" class="btn-reset-quote" style="padding:4px 10px; font-size:0.76rem;" onclick="hideAlert()">Dismiss</button>
+                </div>
+
+                <!-- Manual Distance Fallback if Maps API is restricted in sandbox -->
+                <div class="manual-km-box" id="manual-km-box">
+                    <span style="font-size:0.85rem; color:var(--text-secondary);">Live route lookup unavailable here. Enter approximate one-way distance (km):</span>
+                    <input type="number" id="manual-km-input" min="1" max="3000" placeholder="e.g. 150" class="tabular">
+                    <button type="button" class="manual-km-btn" onclick="applyManualDistance()">Apply Distance</button>
+                </div>
+
+                <!-- Fare Result Output -->
+                <div class="fare-result-bar" id="fare-result-box">
+                    <div class="fare-summary-left">
+                        <span class="fare-eyebrow">Estimated Trip Fare</span>
+                        <div class="fare-figure tabular" id="fare-amount">₹0</div>
+                        <div class="fare-breakdown tabular" id="fare-details">Calculation Details</div>
+                    </div>
+                    <div class="fare-actions-right">
+                        <a href="https://wa.me/918870918674" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-confirm" id="btn-whatsapp" onclick="prepareWhatsAppHref()">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.864.002-2.637-1.03-5.115-2.908-6.995-1.878-1.88-4.357-2.912-6.997-2.914-5.443 0-9.873 4.419-9.877 9.864-.001 1.77.461 3.5 1.341 5.042l-.995 3.634 3.747-.982z"/>
+                            </svg>
+                            <span>Book via WhatsApp</span>
+                        </a>
+                        <button type="button" class="btn-reset-quote" onclick="resetFareUI()">Edit Route</button>
+                    </div>
                 </div>
             </div>
+        </div>
+    </section>
 
-            <div class="input-row" id="return-time-row" style="display: none; margin-top: 15px;">
-                <div class="input-group">
-                    <label style="color: var(--primary-red);" for="return-date-input">📅 Return Date</label>
-                    <input type="date" id="return-date-input" class="input-field" onchange="resetFareUI()" style="border: 1px solid rgba(220,38,38,0.25);">
-                </div>
-                <div class="input-group">
-                    <label style="color: var(--primary-red);" for="return-time-input">🕒 Return Time</label>
-                    <input type="time" id="return-time-input" class="input-field" onchange="resetFareUI()" style="border: 1px solid rgba(220,38,38,0.25);">
-                </div>
+    <!-- OUR FLEET SECTION -->
+    <section class="fleet-section" id="fleet">
+        <div class="container">
+            <div class="section-heading-block">
+                <h2 class="section-heading">Our <span class="text-crimson">Fleet</span></h2>
+                <p class="section-subtext">Choose the right vehicle for your travel</p>
             </div>
 
-            <div class="fleet-header">🚐 Fleet Class</div>
-            <div class="fleet-grid">
-                <!-- Fleet selectors inside Form - Updated with your exact 'mini' names -->
-                <div class="fleet-card selected" onclick="selectFleet(this)" data-car="Prime Sedan" data-rate-oneway="14" data-rate-round="13">
-                    <img src="sedanmini.png" alt="Sedan class">
-                    <div class="fleet-title">Sedan</div>
-                    <div class="fleet-price" data-local="CITY TARIFF" data-oneway="₹14/KM" data-round="₹13/KM" data-hourly="₹350/HR">CITY TARIFF</div>
+            <div class="fleet-cards-grid">
+                <!-- Card 1: Sedan / Mini -->
+                <div class="vehicle-card fleet-card selected" tabindex="0" role="button" aria-pressed="true"
+                     onclick="selectFleet(this)" onkeydown="if(event.key==='Enter'||event.key===' ') {event.preventDefault(); selectFleet(this);}"
+                     data-car="Prime Sedan" data-label="Sedan / Mini" data-rate-oneway="14" data-rate-round="13">
+                    <div class="vehicle-visual">
+                        <img src="sedan.png" alt="Sedan / Mini - Dzire, Etios, Amaze or Similar" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="vehicle-info">
+                        <div class="vehicle-header-row">
+                            <h3 class="vehicle-name">Sedan / Mini</h3>
+                            <span class="vehicle-rate fleet-price tabular" data-local="City Tariff" data-oneway="₹14/km" data-round="₹13/km" data-hourly="₹350/hr">City Tariff</span>
+                        </div>
+                        <p class="vehicle-models">Dzire, Etios, Amaze or Similar</p>
+                        <div class="vehicle-specs">
+                            <span class="spec-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                4 Passengers
+                            </span>
+                            <span class="spec-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="4" y="7" width="16" height="13" rx="2"/>
+                                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                                2 Bags
+                            </span>
+                            <span class="spec-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="12" y1="2" x2="12" y2="22"/>
+                                    <path d="m17 7-5 5-5-5"/>
+                                    <path d="m17 17-5-5-5 5"/>
+                                    <line x1="2" y1="12" x2="22" y2="12"/>
+                                </svg>
+                                A/C
+                            </span>
+                        </div>
+                    </div>
                 </div>
-                <div class="fleet-card" onclick="selectFleet(this)" data-car="Comfort SUV" data-rate-oneway="19" data-rate-round="18">
-                    <img src="suvmini.png" alt="SUV class">
-                    <div class="fleet-title">SUV</div>
-                    <div class="fleet-price" data-local="CITY TARIFF" data-oneway="₹19/KM" data-round="₹18/KM" data-hourly="₹350/HR">CITY TARIFF</div>
+
+                <!-- Card 2: SUV -->
+                <div class="vehicle-card fleet-card" tabindex="0" role="button" aria-pressed="false"
+                     onclick="selectFleet(this)" onkeydown="if(event.key==='Enter'||event.key===' ') {event.preventDefault(); selectFleet(this);}"
+                     data-car="Comfort SUV" data-label="SUV" data-rate-oneway="19" data-rate-round="18">
+                    <div class="vehicle-visual">
+                        <img src="suv.png" alt="SUV - Ertiga, Carens or Similar" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="vehicle-info">
+                        <div class="vehicle-header-row">
+                            <h3 class="vehicle-name">SUV</h3>
+                            <span class="vehicle-rate fleet-price tabular" data-local="City Tariff" data-oneway="₹19/km" data-round="₹18/km" data-hourly="₹350/hr">City Tariff</span>
+                        </div>
+                        <p class="vehicle-models">Ertiga, Carens or Similar</p>
+                        <div class="vehicle-specs">
+                            <span class="spec-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                6 - 7 Passengers
+                            </span>
+                            <span class="spec-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="4" y="7" width="16" height="13" rx="2"/>
+                                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                                4 Bags
+                            </span>
+                            <span class="spec-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="12" y1="2" x2="12" y2="22"/>
+                                    <path d="m17 7-5 5-5-5"/>
+                                    <path d="m17 17-5-5-5 5"/>
+                                    <line x1="2" y1="12" x2="22" y2="12"/>
+                                </svg>
+                                A/C
+                            </span>
+                        </div>
+                    </div>
                 </div>
-                <div class="fleet-card full-width" onclick="selectFleet(this)" data-car="Premium SUV" data-rate-oneway="25" data-rate-round="24">
-                    <div class="fleet-info-block">
-                        <img src="premium-suv.webp" alt="Premium SUV class">
-                        <div style="text-align: right;">
-                            <div class="fleet-title">Premium SUV</div>
-                            <div class="fleet-price" data-local="CITY TARIFF" data-oneway="₹25/KM" data-round="₹24/KM" data-hourly="₹350/HR">CITY TARIFF</div>
+
+                <!-- Card 3: Premium SUV -->
+                <div class="vehicle-card fleet-card" tabindex="0" role="button" aria-pressed="false"
+                     onclick="selectFleet(this)" onkeydown="if(event.key==='Enter'||event.key===' ') {event.preventDefault(); selectFleet(this);}"
+                     data-car="Premium SUV" data-label="Premium SUV" data-rate-oneway="25" data-rate-round="24">
+                    <div class="vehicle-visual">
+                        <img src="premium-suv.webp" alt="Premium SUV - Innova Crysta or Similar" referrerpolicy="no-referrer">
+                    </div>
+                    <div class="vehicle-info">
+                        <div class="vehicle-header-row">
+                            <h3 class="vehicle-name">Premium SUV</h3>
+                            <span class="vehicle-rate fleet-price tabular" data-local="City Tariff" data-oneway="₹25/km" data-round="₹24/km" data-hourly="₹350/hr">City Tariff</span>
+                        </div>
+                        <p class="vehicle-models">Innova Crysta or Similar</p>
+                        <div class="vehicle-specs">
+                            <span class="spec-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/>
+                                    <circle cx="12" cy="7" r="4"/>
+                                </svg>
+                                6 - 7 Passengers
+                            </span>
+                            <span class="spec-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <rect x="4" y="7" width="16" height="13" rx="2"/>
+                                    <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+                                </svg>
+                                4 Bags
+                            </span>
+                            <span class="spec-item">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <line x1="12" y1="2" x2="12" y2="22"/>
+                                    <path d="m17 7-5 5-5-5"/>
+                                    <path d="m17 17-5-5-5 5"/>
+                                    <line x1="2" y1="12" x2="22" y2="12"/>
+                                </svg>
+                                A/C
+                            </span>
                         </div>
                     </div>
                 </div>
             </div>
-
-            <div id="fare-result-box" class="fare-result-box">
-                <h4>Estimated Calculation</h4>
-                <h2 id="fare-amount">₹0</h2>
-                <p id="fare-details">Calculation Details</p>
-            </div>
-
-            <!-- Booking and Quote conversion actions -->
-            <div class="booking-cta-row">
-                <button class="btn-quote btn-calc" id="btn-calculate" onclick="calculateFare()">CALCULATE FARE</button>
-                <button class="btn-quote btn-wa" id="btn-whatsapp" onclick="sendWhatsAppQuote()">BOOK VIA WHATSAPP</button>
-                <a href="https://wa.me/918870918674" class="btn-whatsapp-circular" title="Direct WhatsApp booking channel">
-                    <svg viewBox="0 0 24 24">
-                        <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.864.002-2.637-1.03-5.115-2.908-6.995-1.878-1.88-4.357-2.912-6.997-2.914-5.443 0-9.873 4.419-9.877 9.864-.001 1.77.461 3.5 1.341 5.042l-.995 3.634 3.747-.982zm11.233-7.534c-.31-.155-1.837-.907-2.122-.101l-.547.747c-.155.155-.31.31-.62.155-1.24-.62-2.12-.928-2.944-1.748-.206-.206-.31-.412-.155-.618l.515-.515c.155-.155.206-.31.31-.515.103-.206.051-.412-.026-.566-.077-.155-.618-1.493-.846-2.04-.22-.53-.443-.456-.607-.464-.156-.008-.337-.008-.517-.008s-.466.067-.711.335c-.246.268-.94.918-.94 2.242s.963 2.6 1.096 2.781c.133.18 1.896 2.896 4.593 4.06.64.277 1.141.443 1.53.567.643.204 1.229.175 1.691.107.514-.077 1.517-.618 1.73-.122s.31.96.206 1.12c-.103.16-.515.258-.773.258z"/>
-                    </svg>
-                </a>
-            </div>
-        </section>
-
-        <!-- COLUMN 2: UTILITY DESCRIPTIONS -->
-        <aside class="details-panel" aria-label="Service highlights">
-            <div class="highlight-card">
-                <h3>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
-                        <path d="m9 11 2 2 4-4"/>
-                    </svg>
-                    Safety Protocols
-                </h3>
-                <p>We ensure each journey matches stringent safety guidelines, employing professional, vetted drivers and tracking commutes in real-time.</p>
-            </div>
-
-            <div class="highlight-card">
-                <h3>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="12 6 12 12 16 14"/>
-                    </svg>
-                    On-Time Guarantee
-                </h3>
-                <p>Punctuality forms the bedrock of our dispatcher targets. All regional local pickups and outbound drop taxis are systematically scheduled in advance.</p>
-            </div>
-
-            <div class="highlight-card">
-                <h3>
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-                        <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
-                        <line x1="8" y1="21" x2="16" y2="21"/>
-                        <line x1="12" y1="17" x2="12" y2="21"/>
-                    </svg>
-                    Factual Booking Records
-                </h3>
-                <p>Enjoy plain communication without unverified stats. Our quotes are processed strictly based on regional GPS calculations.</p>
-            </div>
-        </aside>
-
-    </div>
-
-    <!-- OUR VEHICLE FLEET SHOWCASE -->
-    <section class="fleet-showcase">
-        <div class="showcase-header">
-            <h2>Our Fleet Specifications</h2>
-            <p>Well-maintained and commercially licensed vehicles matching your journey requirements.</p>
-        </div>
-        <div class="elite-grid">
-            
-            <!-- Sedan Class Card - Updated to your exact 'sedan.png' name -->
-            <div class="elite-card">
-                <div class="elite-badge">4+1 Passengers</div>
-                <div class="elite-img-box">
-                    <img src="sedan.png" alt="Sedan class details">
-                </div>
-                <div class="elite-meta-row">
-                    <div class="elite-info-side">
-                        <h3 class="elite-title">Sedan</h3>
-                        <div class="elite-sub">
-                            <span class="elite-verified">Standard Sedan Class</span>
-                        </div>
-                    </div>
-                    <div class="elite-price-side">
-                        <div class="elite-price-val">₹14<span>/km</span></div>
-                        <div class="elite-price-lbl">Starting Outstation Rate</div>
-                    </div>
-                </div>
-                <div class="elite-actions-row">
-                    <button onclick="openModal('termsModal')" class="elite-btn elite-btn-details">DETAILS</button>
-                    <a href="#booking-anchor" class="elite-btn elite-btn-book">BOOK NOW</a>
-                </div>
-            </div>
-
-            <!-- SUV Card - Updated to your exact 'suv.png' name -->
-            <div class="elite-card">
-                <div class="elite-badge">6+1 Passengers</div>
-                <div class="elite-img-box">
-                    <img src="suv.png" alt="SUV class details">
-                </div>
-                <div class="elite-meta-row">
-                    <div class="elite-info-side">
-                        <h3 class="elite-title">SUV</h3>
-                        <div class="elite-sub">
-                            <span class="elite-verified">Multi-Passenger Utility</span>
-                        </div>
-                    </div>
-                    <div class="elite-price-side">
-                        <div class="elite-price-val">₹19<span>/km</span></div>
-                        <div class="elite-price-lbl">Starting Outstation Rate</div>
-                    </div>
-                </div>
-                <div class="elite-actions-row">
-                    <button onclick="openModal('termsModal')" class="elite-btn elite-btn-details">DETAILS</button>
-                    <a href="#booking-anchor" class="elite-btn elite-btn-book">BOOK NOW</a>
-                </div>
-            </div>
-
-            <!-- Premium SUV Card - Updated to your exact 'premium-suv.webp' name -->
-            <div class="elite-card">
-                <div class="elite-badge">7+1 Passengers</div>
-                <div class="elite-img-box">
-                    <img src="premium-suv.webp" alt="Premium SUV details">
-                </div>
-                <div class="elite-meta-row">
-                    <div class="elite-info-side">
-                        <h3 class="elite-title">Premium SUV</h3>
-                        <div class="elite-sub">
-                            <span class="elite-verified">Executive Class Utility</span>
-                        </div>
-                    </div>
-                    <div class="elite-price-side">
-                        <div class="elite-price-val">₹25<span>/km</span></div>
-                        <div class="elite-price-lbl">Starting Outstation Rate</div>
-                    </div>
-                </div>
-                <div class="elite-actions-row">
-                    <button onclick="openModal('termsModal')" class="elite-btn elite-btn-details">DETAILS</button>
-                    <a href="#booking-anchor" class="elite-btn elite-btn-book">BOOK NOW</a>
-                </div>
-            </div>
-            
         </div>
     </section>
 
-    <!-- TRANSPARENT BILLING POLICIES -->
-    <section class="billing-transparency">
-        <div class="showcase-header">
-            <h2>Transparent Billing Rules</h2>
-            <p>We believe in clear, explicit financial agreements before booking confirmations.</p>
-        </div>
-        <div class="billing-grid">
-            <div class="billing-card">
-                <div class="billing-card-icon">🎫</div>
-                <h3>Toll & Parking Charges</h3>
-                <p>Regional toll taxes, municipal entry permit fees, and specific airport parking charges are always extra. These fees are settled directly at the actual checkout counter by the passenger.</p>
-            </div>
-            <div class="billing-card">
-                <div class="billing-card-icon">🕒</div>
-                <h3>Driver Allowances & Night Bata</h3>
-                <p>A standard driver allowance is applied to daily runs. Journeys extending between 10:00 PM and 6:00 AM carry a small, fixed night surcharge to compensate our travel operators.</p>
-            </div>
-        </div>
-    </section>
+    <!-- SERVICES SECTION -->
+    <section class="services-section" id="services">
+        <div class="container services-layout">
+            <div class="services-intro">
+                <h2 class="section-heading">Travel <span class="text-crimson">Services</span></h2>
+                <p>Structured local, airport, and intercity cab operations out of Coimbatore with direct GPS-calculated quotes and zero hidden return charges on one-way drops.</p>
 
-    <!-- SMART TRAVEL BENEFITS -->
-    <section class="smart-travel-section">
-        <h2>Systematic Intercity Mobility Solutions</h2>
-        <p class="smart-desc">We structure outstation travels to provide a clear, dependable, and comfortable experience.</p>
-        
-        <div class="check-list">
-            <div class="check-item">
-                <div class="check-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="8 12 11 15 16 9"/>
-                    </svg>
-                </div>
-                <div class="check-content">
-                    <h4>True One-Way Fares</h4>
-                    <p>When booking one-way transits, your fare is calculated strictly for the distance traveled. There are no hidden return mileage calculations.</p>
+                <div class="proof-stats-row">
+                    <div>
+                        <div class="proof-stat-val tabular">130 km</div>
+                        <div class="proof-stat-lbl">One-way min billing</div>
+                    </div>
+                    <div>
+                        <div class="proof-stat-val tabular">250 km</div>
+                        <div class="proof-stat-lbl">Round-trip daily min</div>
+                    </div>
+                    <div>
+                        <div class="proof-stat-val tabular">24 / 7</div>
+                        <div class="proof-stat-lbl">Coimbatore dispatch</div>
+                    </div>
                 </div>
             </div>
-            <div class="check-item">
-                <div class="check-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="8 12 11 15 16 9"/>
-                    </svg>
+
+            <div class="editorial-service-list">
+                <div class="editorial-service-row">
+                    <span class="service-num tabular">01.</span>
+                    <div class="service-body">
+                        <h3>Coimbatore Local & Airport Transfers</h3>
+                        <p>Point-to-point city pickups across Peelamedu, Gandhipuram, RS Puram, Race Course, and Coimbatore International Airport (CJB) with upfront tariff estimates.</p>
+                    </div>
+                    <a href="#calculator" class="service-action-link" onclick="jumpToMode('local')">Calculate →</a>
                 </div>
-                <div class="check-content">
-                    <h4>Direct Operational Calculations</h4>
-                    <p>All distance calculations rely on real GPS matrix engines. Your quote includes free designated kilometers with no arbitrary hidden additions.</p>
+
+                <div class="editorial-service-row">
+                    <span class="service-num tabular">02.</span>
+                    <div class="service-body">
+                        <h3>One-Way Intercity Drop Taxis</h3>
+                        <p>Pay strictly for one-way travel from Coimbatore to Chennai, Bengaluru, Madurai, Kochi, Salem, or Trichy without return-trip mileage penalties.</p>
+                    </div>
+                    <a href="#calculator" class="service-action-link" onclick="jumpToMode('oneway')">Calculate →</a>
                 </div>
-            </div>
-            <div class="check-item">
-                <div class="check-icon">
-                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                        <circle cx="12" cy="12" r="10"/>
-                        <polyline points="8 12 11 15 16 9"/>
-                    </svg>
+
+                <div class="editorial-service-row">
+                    <span class="service-num tabular">03.</span>
+                    <div class="service-body">
+                        <h3>Outstation Round Trips & Hill Stations</h3>
+                        <p>Multi-day family and corporate itineraries to Ooty, Coonoor, Valparai, Kodaikanal, and Munnar with vetted hill-experienced chauffeurs.</p>
+                    </div>
+                    <a href="#calculator" class="service-action-link" onclick="jumpToMode('roundtrip')">Calculate →</a>
                 </div>
-                <div class="check-content">
-                    <h4>Commercial License Standard</h4>
-                    <p>Every partner car holds clean commercial registration documents and undergoes routine mechanical safety checks.</p>
+
+                <div class="editorial-service-row">
+                    <span class="service-num tabular">04.</span>
+                    <div class="service-body">
+                        <h3>Hourly Rental Packages</h3>
+                        <p>Flexible 3-hour to 12-hour city packages starting at ₹1,050 (3 hrs / 30 km included) for business meetings, hospital visits, and multi-stop errands.</p>
+                    </div>
+                    <a href="#calculator" class="service-action-link" onclick="jumpToMode('hourly')">Calculate →</a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- RESERVE CONTAINER -->
-    <section class="reserve-section">
-        <h2>Reserve Your Journey</h2>
-        <p>Book with clean, upfront pricing guidelines, verified professional drivers, and commercially licensed vehicles.</p>
-        <a href="#booking-anchor" class="reserve-btn">Start Taxi Reservation</a>
+    <!-- ABOUT & TRANSPARENT BILLING POLICIES -->
+    <section class="about-section" id="about">
+        <div class="container">
+            <div class="section-heading-block">
+                <h2 class="section-heading">Transparent <span class="text-crimson">Billing & Standards</span></h2>
+                <p class="section-subtext">Clear agreements before your cab dispatches</p>
+            </div>
+
+            <div class="billing-cards-grid">
+                <div class="policy-card">
+                    <h3>Toll, State Permit & Parking Charges</h3>
+                    <p>Highway toll plaza clearances, interstate border permits, and airport or venue parking receipts are settled at actuals directly during the journey, keeping base per-km rates clean and verifiable.</p>
+                </div>
+                <div class="policy-card">
+                    <h3>Driver Allowance & Hill Surcharges</h3>
+                    <p>Standard driver bata applies per run (₹400 for one-way drops, ₹500/day for round trips). Hill-station climbs such as Ooty, Valparai, Kodaikanal, or Munnar carry a flat ₹400 hill charge.</p>
+                </div>
+            </div>
+
+            <div class="standards-strip">
+                <div class="standard-item">
+                    <h4>Safety Protocols</h4>
+                    <p>Every journey matches strict vehicle fitness standards with commercially licensed yellow-board cabs and background-verified drivers.</p>
+                </div>
+                <div class="standard-item">
+                    <h4>On-Time Guarantee</h4>
+                    <p>Pre-scheduled pickups and airport arrivals are assigned early by our Coimbatore dispatch desk so your driver reaches on schedule.</p>
+                </div>
+                <div class="standard-item">
+                    <h4>Direct GPS Calculations</h4>
+                    <p>Quotes are processed from real route distance calculations with itemized base fare, driver bata, and waiting charges shown upfront.</p>
+                </div>
+            </div>
+        </div>
     </section>
 
-    <!-- MAIN FOOTER -->
-    <footer>
-        <div class="app-wrapper">
+    <!-- CONTACT BANNER -->
+    <section class="contact-section" id="contact">
+        <div class="container">
+            <div class="contact-banner">
+                <div>
+                    <h2>Ready to Dispatch Your Cab?</h2>
+                    <p>Speak directly with our Coimbatore booking desk or send your calculated quote on WhatsApp for instant confirmation.</p>
+                </div>
+                <div class="contact-cta-group">
+                    <a href="tel:+918870918674" class="btn-primary-red">Call +91 88709 18674</a>
+                    <a href="https://wa.me/918870918674" target="_blank" rel="noopener noreferrer" class="btn-outline-dark">WhatsApp Booking</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
             <div class="footer-grid">
                 <div>
-                    <div class="footer-logo">
-                        🚗 SHOBI TRAVELS
-                    </div>
-                    <p class="footer-text">Providing reliable outstation drop taxis, corporate rentals, and point-to-point urban travel across Coimbatore with clear and transparent billing practices.</p>
+                    <a href="#top" class="brand-logo" aria-label="Shobi Travels">
+                        <svg class="brand-mark" viewBox="0 0 64 32" fill="none" aria-hidden="true">
+                            <path d="M4 23C14 14 25 8 38 8C47 8 54 12 60 18" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/>
+                        </svg>
+                        <span class="brand-wordmark">SHOBI <span class="accent">TRAVELS</span></span>
+                    </a>
+                    <p class="footer-desc">Reliable outstation drop taxis, corporate rentals, and local point-to-point cabs across Coimbatore with transparent mileage billing.</p>
                 </div>
+
                 <div>
-                    <h4 class="footer-title">Helpful Disclosures</h4>
-                    <ul class="footer-links">
-                        <li><button onclick="openModal('faqModal')">Frequently Asked Questions</button></li>
-                        <li><button onclick="openModal('privacyModal')">Privacy Policy</button></li>
+                    <h4 class="footer-col-title">Quick Links</h4>
+                    <ul class="footer-link-list">
+                        <li><a href="#calculator">Fare Calculator</a></li>
+                        <li><a href="#fleet">Vehicle Fleet</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="tel:+918870918674">Hotline: +91 88709 18674</a></li>
                     </ul>
                 </div>
+
                 <div>
-                    <h4 class="footer-title">Legal Disclosures</h4>
-                    <ul class="footer-links">
-                        <li><button onclick="openModal('cancellationModal')">Refund & Cancellation Terms</button></li>
-                        <li><button onclick="openModal('termsModal')">Terms of Service</button></li>
+                    <h4 class="footer-col-title">Policies & Disclosures</h4>
+                    <ul class="footer-link-list">
+                        <li><button type="button" onclick="openModal('faqModal')">Frequently Asked Questions</button></li>
+                        <li><button type="button" onclick="openModal('privacyModal')">Privacy Policy</button></li>
+                        <li><button type="button" onclick="openModal('cancellationModal')">Refund & Cancellation Policy</button></li>
+                        <li><button type="button" onclick="openModal('termsModal')">Terms of Service</button></li>
                     </ul>
                 </div>
             </div>
-            <div class="footer-copyright">
-                <p>Booking Hotline: +91 88709 18674</p>
-                <p style="margin-top: 8px;">© 2026 SHOBI TRAVELS. ALL RIGHTS RESERVED. OPERATED FROM COIMBATORE, INDIA.</p>
+
+            <div class="footer-bottom">
+                <span>© 2026 Shobi Travels. Operated from Coimbatore, Tamil Nadu, India.</span>
+                <span>24/7 Booking Desk: +91 88709 18674</span>
             </div>
         </div>
     </footer>
 
-    <!-- Google Ads High-Converting Split Sticky Bottom Bar -->
-    <div class="fixed-bottom">
-        <a href="tel:+918870918674" class="btn-main-call">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.79 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/>
-            </svg>
-            CALL NOW
-        </a>
-        <a href="https://wa.me/918870918674" class="btn-main-whatsapp">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
-                <path d="M.057 24l1.687-6.163c-1.041-1.804-1.588-3.849-1.587-5.946C.06 5.348 5.397.01 12.008.01c3.202.001 6.212 1.246 8.477 3.514 2.266 2.268 3.507 5.28 3.505 8.484-.004 6.657-5.34 11.997-11.953 11.997-2.005-.001-3.973-.502-5.713-1.458L0 24zm6.59-4.846c1.6.95 3.188 1.449 4.825 1.451 5.436 0 9.86-4.42 9.864-9.864.002-2.637-1.03-5.115-2.908-6.995-1.878-1.88-4.357-2.912-6.997-2.914-5.443 0-9.873 4.419-9.877 9.864-.001 1.77.461 3.5 1.341 5.042l-.995 3.634 3.747-.982zm11.233-7.534c-.31-.155-1.837-.907-2.122-.101l-.547.747c-.155.155-.31.31-.62.155-1.24-.62-2.12-.928-2.944-1.748-.206-.206-.31-.412-.155-.618l.515-.515c.155-.155.206-.31.31-.515.103-.206.051-.412-.026-.566-.077-.155-.618-1.493-.846-2.04-.22-.53-.443-.456-.607-.464-.156-.008-.337-.008-.517-.008s-.466.067-.711.335c-.246.268-.94.918-.94 2.242s.963 2.6 1.096 2.781c.133.18 1.896 2.896 4.593 4.06.64.277 1.141.443 1.53.567.643.204 1.229.175 1.691.107.514-.077 1.517-.618 1.73-.122s.31.96.206 1.12c-.103.16-.515.258-.773.258z"/>
-            </svg>
-            WHATSAPP
-        </a>
+    <!-- MOBILE STICKY BAR (<15% height on mobile) -->
+    <div class="mobile-sticky-bar">
+        <a href="tel:+918870918674" class="mobile-sticky-btn mobile-sticky-call">Call Now</a>
+        <a href="https://wa.me/918870918674" target="_blank" rel="noopener noreferrer" class="mobile-sticky-btn mobile-sticky-wa">WhatsApp</a>
     </div>
 
-</div> <!-- ends .app-wrapper -->
+    <!-- COMPLIANCE MODALS -->
+    <div class="modal-overlay" id="faqModal" onclick="if(event.target===this) closeModal('faqModal')">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="faqTitle">
+            <button type="button" class="modal-close-btn" onclick="closeModal('faqModal')" aria-label="Close">✕</button>
+            <h3 class="modal-title" id="faqTitle">Frequently Asked Questions</h3>
+            <div class="modal-body">
+                <h4>Are parking fees and state taxes included in the estimate?</h4>
+                <p>No, our calculator generates the base transit fare. Toll plaza clearances, state entry tax permits, and local parking fees are paid directly by the client during travel.</p>
 
-<!-- INLINE COMPLIANCE MODALS (SINGLE-PAGE COMPATIBILITY) -->
+                <h4>What is the calculation process for outstation round trips?</h4>
+                <p>Round trips are calculated with a standard minimum billing metric of 250 KM per day. The final invoice includes total physical distance, daily driver allowance, and any wait duration charges.</p>
 
-<!-- FAQ Modal -->
-<div class="modal-overlay" id="faqModal">
-    <div class="modal-container">
-        <button class="modal-close-btn" onclick="closeModal('faqModal')">✕</button>
-        <h3 class="modal-title">Frequently Asked Questions</h3>
-        <div class="modal-body">
-            <h4>Are parking fees and state taxes included in the estimate?</h4>
-            <p>No, our dynamic calculator generates the base transit fare. Toll plaza clearances, state entry tax permits, and local parking fees are paid directly by the client during travel.</p>
-            
-            <h4>What is the calculation process for outstation round trips?</h4>
-            <p>Round trips are calculated with a standard minimum billing metric of 250 KM per day. The final invoice includes total physical distance, daily driver allowance, and any wait duration charges.</p>
-            
-            <h4>How are hourly rentals computed?</h4>
-            <p>Local hourly packages are structured with predefined duration blocks (e.g., 3 Hours with 30 KM included). Additional hours and extra distance are billed separately at standard flat rates.</p>
+                <h4>How are hourly rentals computed?</h4>
+                <p>Local hourly packages are structured with predefined duration blocks (e.g., 3 Hours with 30 KM included). Additional hours and extra distance are billed separately at standard flat rates.</p>
 
-            <h4>How is the driver allowance calculated?</h4>
-            <p>Driver allowance is structured as a daily charge to cover meals and accommodation during multi-day or long-distance travel. Night driving carries an additional surcharge.</p>
+                <h4>How is the driver allowance calculated?</h4>
+                <p>Driver allowance is structured as a daily charge to cover meals and accommodation during multi-day or long-distance travel.</p>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- Privacy Policy Modal -->
-<div class="modal-overlay" id="privacyModal">
-    <div class="modal-container">
-        <button class="modal-close-btn" onclick="closeModal('privacyModal')">✕</button>
-        <h3 class="modal-title">Privacy Policy</h3>
-        <div class="modal-body">
-            <p><strong>Effective Date:</strong> January 1, 2026</p>
-            <p>At Shobi Travels, accessible from our single-page platform, the privacy of our visitors is of primary importance. This Privacy Policy outlines the types of information we collect and how we use it.</p>
-            
-            <h4>Information We Collect</h4>
-            <p>When you request a fare calculation or book a ride on our website, we collect travel parameters including pickup address, drop address, scheduled date/time, and contact mobile numbers. This information is processed strictly to facilitate transportation services.</p>
-            
-            <h4>Tracking Technologies & Google Services</h4>
-            <p>We use Google Tags (gtag.js) and Google Conversion tracking to measure the performance of our advertising initiatives. These tools do not collect personally identifiable offline characteristics without explicit consent.</p>
-            
-            <h4>Data Retention & Security</h4>
-            <p>All transient booking data shared through our website forms is secured using modern security protocols to prevent unauthorized access. We do not sell, trade, or rent user demographic data to third parties.</p>
+    <div class="modal-overlay" id="privacyModal" onclick="if(event.target===this) closeModal('privacyModal')">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+            <button type="button" class="modal-close-btn" onclick="closeModal('privacyModal')" aria-label="Close">✕</button>
+            <h3 class="modal-title" id="privacyTitle">Privacy Policy</h3>
+            <div class="modal-body">
+                <p><strong>Effective Date:</strong> January 1, 2026</p>
+                <p>At Shobi Travels, the privacy of our visitors is of primary importance. This Privacy Policy outlines the types of information we collect and how we use it.</p>
+                <h4>Information We Collect</h4>
+                <p>When you request a fare calculation or book a ride on our website, we collect travel parameters including pickup address, drop address, scheduled date/time, and contact mobile numbers strictly to facilitate transportation services.</p>
+                <h4>Tracking Technologies & Google Services</h4>
+                <p>We use Google Tags (gtag.js) and Google Conversion tracking to measure the performance of our advertising initiatives.</p>
+                <h4>Data Retention & Security</h4>
+                <p>All transient booking data shared through our website forms is secured using modern security protocols. We do not sell, trade, or rent user demographic data to third parties.</p>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- Cancellation Policy Modal -->
-<div class="modal-overlay" id="cancellationModal">
-    <div class="modal-container">
-        <button class="modal-close-btn" onclick="closeModal('cancellationModal')">✕</button>
-        <h3 class="modal-title">Refund & Cancellation Policy</h3>
-        <div class="modal-body">
-            <p>We believe in honest and transparent refund structures. Please read the terms below carefully before completing your reservation.</p>
-            
-            <h4>Cancellation Timeframes</h4>
-            <p>• Cancellations requested up to 24 hours prior to the scheduled pickup time are eligible for a complete (100%) refund without penalties.</p>
-            <p>• Cancellations requested within 12 to 24 hours of the pickup time may incur a nominal cancellation charge representing up to 10% of the calculated base fare.</p>
-            <p>• Same-day cancellations requested less than 12 hours prior to dispatch incur driver allocation overheads. A standard driver mobilization fee will be deducted from your deposit.</p>
-            
-            <h4>Refund Execution</h4>
-            <p>All eligible refunds are processed back to the original payment source within 5 to 7 working days, subject to standard banking clearance times.</p>
+    <div class="modal-overlay" id="cancellationModal" onclick="if(event.target===this) closeModal('cancellationModal')">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="cancelTitle">
+            <button type="button" class="modal-close-btn" onclick="closeModal('cancellationModal')" aria-label="Close">✕</button>
+            <h3 class="modal-title" id="cancelTitle">Refund & Cancellation Policy</h3>
+            <div class="modal-body">
+                <p>We believe in honest and transparent refund structures. Please read the terms below carefully before completing your reservation.</p>
+                <h4>Cancellation Timeframes</h4>
+                <p>• Cancellations requested up to 24 hours prior to the scheduled pickup time are eligible for a complete (100%) refund without penalties.</p>
+                <p>• Cancellations requested within 12 to 24 hours of the pickup time may incur a nominal cancellation charge representing up to 10% of the calculated base fare.</p>
+                <p>• Same-day cancellations requested less than 12 hours prior to dispatch incur driver allocation overheads.</p>
+                <h4>Refund Execution</h4>
+                <p>All eligible refunds are processed back to the original payment source within 5 to 7 working days.</p>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- Terms of Service Modal -->
-<div class="modal-overlay" id="termsModal">
-    <div class="modal-container">
-        <button class="modal-close-btn" onclick="closeModal('termsModal')">✕</button>
-        <h3 class="modal-title">Terms of Service</h3>
-        <div class="modal-body">
-            <p>Welcome to Shobi Travels. By accessing our platform and using our calculated route services, you agree to comply with the following operational terms:</p>
-            
-            <h4>Operational Guidelines</h4>
-            <p>• All vehicles provided are commercially licensed, fully insured, and operated by verified driving partners complying with Indian Motor Vehicle regulations.</p>
-            <p>• Calculated rates are based on GPS estimations. Deviations or additional detours requested during travel are subject to direct mileage adjustments at standard rates.</p>
-            
-            <h4>Customer Responsibilities</h4>
-            <p>• Customers are directly responsible for settling physical tolls, municipal boundary entry permits, and terminal parking receipts at actual rates during travel.</p>
-            <p>• Luggage limits must align with selected vehicle capacity restrictions (Sedan vs SUV) to ensure safe operational weights.</p>
-            
-            <h4>Disputes and Jurisdiction</h4>
-            <p>Any disputes arising from transportation agreements are subject to arbitration and fall under the exclusive jurisdiction of the courts in Coimbatore, Tamil Nadu, India.</p>
+    <div class="modal-overlay" id="termsModal" onclick="if(event.target===this) closeModal('termsModal')">
+        <div class="modal-container" role="dialog" aria-modal="true" aria-labelledby="termsTitle">
+            <button type="button" class="modal-close-btn" onclick="closeModal('termsModal')" aria-label="Close">✕</button>
+            <h3 class="modal-title" id="termsTitle">Terms of Service</h3>
+            <div class="modal-body">
+                <p>Welcome to Shobi Travels. By accessing our platform and using our calculated route services, you agree to comply with the following operational terms:</p>
+                <h4>Operational Guidelines</h4>
+                <p>• All vehicles provided are commercially licensed, fully insured, and operated by verified driving partners complying with Indian Motor Vehicle regulations.</p>
+                <p>• Calculated rates are based on GPS estimations. Deviations or additional detours requested during travel are subject to direct mileage adjustments at standard rates.</p>
+                <h4>Customer Responsibilities</h4>
+                <p>• Customers are directly responsible for settling physical tolls, municipal boundary entry permits, and terminal parking receipts at actual rates during travel.</p>
+                <p>• Luggage limits must align with selected vehicle capacity restrictions (Sedan vs SUV) to ensure safe operational weights.</p>
+                <h4>Disputes and Jurisdiction</h4>
+                <p>Any disputes arising from transportation agreements fall under the exclusive jurisdiction of the courts in Coimbatore, Tamil Nadu, India.</p>
+            </div>
         </div>
     </div>
-</div>
 
-<!-- PRESERVED EXACT GOOGLE MAPS SCRIPT IMPLEMENTATION -->
-<script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyASup0KDFTmah7YA-NF8e9Xm0u-95Qpg3w&libraries=places&callback=initMap" async defer></script>
+    <!-- GOOGLE MAPS PLACES & DISTANCE MATRIX -->
+    <script src="https://maps.googleapis.com/maps/api/js?key=AIzaSyASup0KDFTmah7YA-NF8e9Xm0u-95Qpg3w&libraries=places&callback=initMap" async defer></script>
 
-<script>
-    // PRESERVED ORIGINAL DATE INITIALIZATION LOGIC
-    document.addEventListener('DOMContentLoaded', () => {
-        let today = new Date().toISOString().split('T')[0];
-        document.getElementById("date-input").value = today;
-        document.getElementById("return-date-input").value = today;
-        
-        // Initialize original tab state cleanly
-        switchMainTab(document.querySelector('.tab.active'), 'local');
-    });
+    <script>
+        let currentMode = 'local';
 
-    // THREE-DOT DROPDOWN INTERACTION
-    function toggleThreeDotMenu(event) {
-        event.stopPropagation();
-        const dropdown = document.getElementById('threeDotDropdown');
-        dropdown.classList.toggle('active');
-    }
+        document.addEventListener('DOMContentLoaded', () => {
+            const now = new Date();
+            const today = now.toISOString().split('T')[0];
+            const dateInput = document.getElementById('date-input');
+            const returnDateInput = document.getElementById('return-date-input');
+            const timeInput = document.getElementById('time-input');
+            const returnTimeInput = document.getElementById('return-time-input');
 
-    // Modal Display Controls
-    function openModal(modalId) {
-        closeAllModals();
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.classList.add('active');
-            document.body.style.overflow = 'hidden';
+            if (dateInput) dateInput.value = today;
+            if (returnDateInput) returnDateInput.value = today;
+            if (timeInput && !timeInput.value) timeInput.value = '09:00';
+            if (returnTimeInput && !returnTimeInput.value) returnTimeInput.value = '18:00';
+
+            const firstTab = document.querySelector('.trip-tab.active');
+            if (firstTab) switchMainTab(firstTab, 'local');
+        });
+
+        function toggleMobileNav() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            const btn = document.querySelector('.mobile-menu-toggle');
+            const isOpen = drawer.classList.toggle('open');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
         }
-        document.getElementById('threeDotDropdown').classList.remove('active');
-    }
 
-    // Helper functions
-    function closeModal(modalId) {
-        const modal = document.getElementById(modalId);
-        if (modal) {
-            modal.classList.remove('active');
+        function closeMobileNav() {
+            const drawer = document.getElementById('mobileNavDrawer');
+            const btn = document.querySelector('.mobile-menu-toggle');
+            drawer.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+
+        function openModal(modalId) {
+            closeAllModals();
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.add('active');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeModal(modalId) {
+            const modal = document.getElementById(modalId);
+            if (modal) {
+                modal.classList.remove('active');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeAllModals() {
+            document.querySelectorAll('.modal-overlay').forEach(modal => modal.classList.remove('active'));
             document.body.style.overflow = '';
         }
-    }
 
-    function closeAllModals() {
-        document.querySelectorAll('.modal-overlay').forEach(modal => {
-            modal.classList.remove('active');
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeAllModals();
         });
-        document.body.style.overflow = '';
-    }
 
-    // Close elements on clicking outside
-    window.addEventListener('click', () => {
-        document.getElementById('threeDotDropdown').classList.remove('active');
-    });
+        function showAlert(message) {
+            const alertBox = document.getElementById('booking-alert');
+            const alertText = document.getElementById('booking-alert-text');
+            alertText.textContent = message;
+            alertBox.classList.add('visible');
+        }
 
-    // PRESERVED EXACT GOOGLE MAPS AUTOCOMPLETE BINDINGS
-    function initMap() {
-        const pickupOptions = { componentRestrictions: { country: "in" } };
-        const dropOptions = { componentRestrictions: { country: "in" } };
-        const pickupAutocomplete = new google.maps.places.Autocomplete(document.getElementById('pickup-input'), pickupOptions);
-        const dropAutocomplete = new google.maps.places.Autocomplete(document.getElementById('drop-input'), dropOptions);
-        pickupAutocomplete.addListener('place_changed', resetFareUI);
-        dropAutocomplete.addListener('place_changed', resetFareUI);
-    }
+        function hideAlert() {
+            document.getElementById('booking-alert').classList.remove('visible');
+        }
 
-    // PRESERVED GEOLOCATION HANDLER
-    function getCurrentLocation() {
-        if (navigator.geolocation) {
-            const gpsBtn = document.querySelector('.gps-btn');
-            gpsBtn.style.color = '#dc2626';
-            
-            navigator.geolocation.getCurrentPosition(position => {
-                const lat = position.coords.latitude;
-                const lng = position.coords.longitude;
-                const geocoder = new google.maps.Geocoder();
-                const latlng = { lat: parseFloat(lat), lng: parseFloat(lng) };
-                
-                geocoder.geocode({ location: latlng }, (results, status) => {
-                    if (status === "OK") {
-                        if (results[0]) {
-                            document.getElementById('pickup-input').value = results[0].formatted_address;
-                            resetFareUI();
-                        } else {
-                            alert("No address results found.");
-                        }
+        function initMap() {
+            if (!window.google || !google.maps || !google.maps.places) return;
+            const options = { componentRestrictions: { country: 'in' } };
+            const pickupAutocomplete = new google.maps.places.Autocomplete(document.getElementById('pickup-input'), options);
+            const dropAutocomplete = new google.maps.places.Autocomplete(document.getElementById('drop-input'), options);
+            pickupAutocomplete.addListener('place_changed', resetFareUI);
+            dropAutocomplete.addListener('place_changed', resetFareUI);
+        }
+
+        function getCurrentLocation() {
+            hideAlert();
+            if (!navigator.geolocation) {
+                showAlert('Geolocation is not supported by your browser.');
+                return;
+            }
+            const gpsBtn = document.querySelector('.gps-detect-btn');
+            gpsBtn.style.color = '#ef4444';
+
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const latlng = {
+                        lat: parseFloat(position.coords.latitude),
+                        lng: parseFloat(position.coords.longitude)
+                    };
+                    if (window.google && google.maps && google.maps.Geocoder) {
+                        const geocoder = new google.maps.Geocoder();
+                        geocoder.geocode({ location: latlng }, (results, status) => {
+                            if (status === 'OK' && results && results[0]) {
+                                document.getElementById('pickup-input').value = results[0].formatted_address;
+                                resetFareUI();
+                            } else {
+                                document.getElementById('pickup-input').value = `Coimbatore (${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
+                                resetFareUI();
+                            }
+                        });
                     } else {
-                        alert("Geocoder failed due to: " + status);
+                        document.getElementById('pickup-input').value = `Coimbatore (${latlng.lat.toFixed(4)}, ${latlng.lng.toFixed(4)})`;
+                        resetFareUI();
                     }
-                });
-            }, error => {
-                alert("Could not retrieve location. Please allow location permissions in your browser.");
+                },
+                () => {
+                    gpsBtn.style.color = '';
+                    showAlert('Could not retrieve location. Please allow location permissions or enter your pickup address.');
+                }
+            );
+        }
+
+        function resetFareUI() {
+            hideAlert();
+            document.getElementById('fare-result-box').classList.remove('visible');
+            document.getElementById('manual-km-box').classList.remove('visible');
+            const btnCalc = document.getElementById('btn-calculate');
+            btnCalc.disabled = false;
+            btnCalc.querySelector('span').textContent = 'Calculate Fare';
+        }
+
+        function jumpToMode(mode) {
+            const idxMap = { local: 0, oneway: 1, roundtrip: 2, hourly: 3 };
+            const tabs = document.querySelectorAll('.trip-tab');
+            if (tabs[idxMap[mode]]) {
+                switchMainTab(tabs[idxMap[mode]], mode);
+            }
+        }
+
+        function updateVehicleDropdownLabels(mode) {
+            const select = document.getElementById('vehicle-select');
+            const labels = {
+                local: ['Sedan / Mini (City Tariff)', 'SUV (City Tariff)', 'Premium SUV (City Tariff)'],
+                oneway: ['Sedan / Mini (₹14/km)', 'SUV (₹19/km)', 'Premium SUV (₹25/km)'],
+                roundtrip: ['Sedan / Mini (₹13/km)', 'SUV (₹18/km)', 'Premium SUV (₹24/km)'],
+                hourly: ['Sedan / Mini (₹350/hr)', 'SUV (₹350/hr)', 'Premium SUV (₹350/hr)']
+            };
+            const activeLabels = labels[mode] || labels.local;
+            Array.from(select.options).forEach((opt, i) => {
+                if (activeLabels[i]) opt.textContent = activeLabels[i];
             });
-        } else {
-            alert("Geolocation is not supported by your browser.");
-        }
-    }
-
-    // PRESERVED RESET FUNCTION
-    function resetFareUI() {
-        document.getElementById('fare-result-box').style.display = 'none';
-        document.getElementById('btn-whatsapp').style.display = 'none';
-        const btnCalc = document.getElementById('btn-calculate');
-        btnCalc.style.display = 'block';
-        btnCalc.innerText = "CALCULATE FARE";
-    }
-
-    // PRESERVED ORIGINAL TAB SWITCH MECHANICS
-    function switchMainTab(element, mode) {
-        document.querySelectorAll('.main-tabs .tab').forEach(t => t.classList.remove('active'));
-        element.classList.add('active');
-        
-        document.getElementById('active-trip-type').value = element.innerText;
-        
-        const pickupLabel = document.getElementById('pickup-label');
-        const dropLabel = document.getElementById('drop-label');
-        const dropInput = document.getElementById('drop-input');
-        const hoursInput = document.getElementById('hours-input');
-        const returnRow = document.getElementById('return-time-row');
-        
-        if (mode === 'oneway') {
-            pickupLabel.innerText = "📍 Pickup Location"; dropLabel.innerText = "🔺 Drop Location";
-            dropInput.style.display = 'block'; hoursInput.style.display = 'none'; returnRow.style.display = 'none';
-        } else if (mode === 'roundtrip') {
-            pickupLabel.innerText = "📍 Pickup Location"; dropLabel.innerText = "🔺 Destination & Return";
-            dropInput.style.display = 'block'; hoursInput.style.display = 'none'; returnRow.style.display = 'flex';
-        } else if (mode === 'local') {
-            pickupLabel.innerText = "📍 Local Pickup (Coimbatore)"; dropLabel.innerText = "🔺 Local Drop";
-            dropInput.style.display = 'block'; hoursInput.style.display = 'none'; returnRow.style.display = 'none';
-        } else if (mode === 'hourly') {
-            pickupLabel.innerText = "📍 Pickup Location"; dropLabel.innerText = "⏱️ Select Duration";
-            dropInput.style.display = 'none'; hoursInput.style.display = 'block'; returnRow.style.display = 'none';
         }
 
-        // Dynamically update the fleet pricing text so local doesn't show /KM
-        document.querySelectorAll('.fleet-card').forEach(card => {
-            const priceEl = card.querySelector('.fleet-price');
-            if (mode === 'local') priceEl.innerText = priceEl.getAttribute('data-local');
-            else if (mode === 'oneway') priceEl.innerText = priceEl.getAttribute('data-oneway');
-            else if (mode === 'roundtrip') priceEl.innerText = priceEl.getAttribute('data-round');
-            else if (mode === 'hourly') priceEl.innerText = priceEl.getAttribute('data-hourly');
-        });
+        function switchMainTab(element, mode) {
+            currentMode = mode;
+            document.querySelectorAll('.trip-tab').forEach(t => {
+                t.classList.remove('active');
+                t.setAttribute('aria-selected', 'false');
+            });
+            element.classList.add('active');
+            element.setAttribute('aria-selected', 'true');
 
-        resetFareUI();
-    }
+            const tripNames = {
+                local: 'COIMBATORE LOCAL',
+                oneway: 'ONE WAY',
+                roundtrip: 'ROUND TRIP',
+                hourly: 'HOURLY RENTALS'
+            };
+            document.getElementById('active-trip-type').value = tripNames[mode] || 'COIMBATORE LOCAL';
 
-    // PRESERVED FLEET SELECTION MECHANICS
-    function selectFleet(element) {
-        document.querySelectorAll('.fleet-card').forEach(c => c.classList.remove('selected'));
-        element.classList.add('selected');
-        resetFareUI();
-    }
+            const pickupLabel = document.getElementById('pickup-label');
+            const dropLabel = document.getElementById('drop-label');
+            const dropInput = document.getElementById('drop-input');
+            const hoursInput = document.getElementById('hours-input');
+            const returnRow = document.getElementById('return-time-row');
 
-    // PRESERVED FARE TRIGGER METHOD
-    function calculateFare() {
-        const origin = document.getElementById('pickup-input').value;
-        const tripType = document.getElementById('active-trip-type').value;
-        
-        if (tripType === 'HOURLY RENTALS') {
-            if(!origin) return alert("Please enter a Pickup location.");
-            const hrs = parseInt(document.getElementById('hours-input').value);
-            let totalFare = 1050; // Base 3 hours
-            if(hrs > 3) totalFare += ((hrs - 3) * 300); // 300 per extra hour
-            const freeKm = 30 + ((hrs - 3) * 10);
-            
-            document.getElementById('fare-amount').innerText = "₹" + totalFare.toLocaleString('en-IN');
-            document.getElementById('fare-details').innerText = `Includes ${freeKm} km. Extra km at standard rate.`;
-            showWhatsAppBtn();
-            return;
+            if (mode === 'oneway') {
+                pickupLabel.textContent = 'Pickup Location';
+                dropLabel.textContent = 'Drop Location';
+                dropInput.classList.remove('hidden');
+                hoursInput.classList.add('hidden');
+                returnRow.classList.add('hidden');
+            } else if (mode === 'roundtrip') {
+                pickupLabel.textContent = 'Pickup Location';
+                dropLabel.textContent = 'Destination & Return';
+                dropInput.classList.remove('hidden');
+                hoursInput.classList.add('hidden');
+                returnRow.classList.remove('hidden');
+            } else if (mode === 'local') {
+                pickupLabel.textContent = 'Pickup Location';
+                dropLabel.textContent = 'Drop Location';
+                dropInput.classList.remove('hidden');
+                hoursInput.classList.add('hidden');
+                returnRow.classList.add('hidden');
+            } else if (mode === 'hourly') {
+                pickupLabel.textContent = 'Pickup Location';
+                dropLabel.textContent = 'Rental Duration';
+                dropInput.classList.add('hidden');
+                hoursInput.classList.remove('hidden');
+                returnRow.classList.add('hidden');
+            }
+
+            document.querySelectorAll('.fleet-card').forEach(card => {
+                const priceEl = card.querySelector('.fleet-price');
+                if (!priceEl) return;
+                if (mode === 'local') priceEl.textContent = priceEl.getAttribute('data-local');
+                else if (mode === 'oneway') priceEl.textContent = priceEl.getAttribute('data-oneway');
+                else if (mode === 'roundtrip') priceEl.textContent = priceEl.getAttribute('data-round');
+                else if (mode === 'hourly') priceEl.textContent = priceEl.getAttribute('data-hourly');
+            });
+
+            updateVehicleDropdownLabels(mode);
+            resetFareUI();
         }
 
-        const destination = document.getElementById('drop-input').value;
-        if(!origin || !destination) {
-            alert("Please enter both Pickup and Drop locations.");
-            return;
+        function selectFleet(element) {
+            document.querySelectorAll('.fleet-card').forEach(c => {
+                c.classList.remove('selected');
+                c.setAttribute('aria-pressed', 'false');
+            });
+            element.classList.add('selected');
+            element.setAttribute('aria-pressed', 'true');
+
+            const carKey = element.getAttribute('data-car');
+            const select = document.getElementById('vehicle-select');
+            if (select && carKey) {
+                select.value = carKey;
+            }
+            resetFareUI();
         }
 
-        if(tripType === 'ROUND TRIP') {
-            if(!document.getElementById('time-input').value || !document.getElementById('return-time-input').value) {
-                alert("Please select both your Pickup Time and Return Time to calculate waiting charges.");
+        function syncVehicleFromSelect(carKey) {
+            const cards = document.querySelectorAll('.fleet-card');
+            cards.forEach(c => {
+                const isMatch = c.getAttribute('data-car') === carKey;
+                c.classList.toggle('selected', isMatch);
+                c.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+            });
+            resetFareUI();
+        }
+
+        function calculateFare() {
+            hideAlert();
+            const origin = document.getElementById('pickup-input').value.trim();
+            const tripType = document.getElementById('active-trip-type').value;
+
+            if (tripType === 'HOURLY RENTALS') {
+                if (!origin) {
+                    showAlert('Please enter a pickup location.');
+                    return;
+                }
+                const hrs = parseInt(document.getElementById('hours-input').value, 10);
+                let totalFare = 1050;
+                if (hrs > 3) totalFare += (hrs - 3) * 300;
+                const freeKm = 30 + (hrs - 3) * 10;
+
+                document.getElementById('fare-amount').textContent = '₹' + totalFare.toLocaleString('en-IN');
+                document.getElementById('fare-details').textContent = `Includes ${hrs} hrs & ${freeKm} km. Extra km at standard rate.`;
+                showWhatsAppBtn();
                 return;
             }
-        }
 
-        const btn = document.getElementById('btn-calculate');
-        btn.innerText = "CALCULATING... ⏳";
-
-        const service = new google.maps.DistanceMatrixService();
-        service.getDistanceMatrix({
-            origins: [origin],
-            destinations: [destination],
-            travelMode: 'DRIVING',
-            unitSystem: google.maps.UnitSystem.METRIC,
-        }, function(response, status) {
-            if (status !== 'OK' || response.rows[0].elements[0].status === 'ZERO_RESULTS') {
-                alert('Error calculating route. Please check the locations.');
-                btn.innerText = "CALCULATE FARE";
+            const destination = document.getElementById('drop-input').value.trim();
+            if (!origin || !destination) {
+                showAlert('Please enter both Pickup and Drop locations.');
                 return;
             }
-            
-            const distanceKm = response.rows[0].elements[0].distance.value / 1000;
-            const durationSec = response.rows[0].elements[0].duration.value;
-            processPricingLogic(distanceKm, durationSec, destination, tripType);
-        });
-    }
 
-    // PRESERVED PRICING CALCULATION LOGIC
-    function processPricingLogic(distance, durationSec, destination, tripType) {
-        const activeCar = document.querySelector('.fleet-card.selected').getAttribute('data-car');
-        const rateOneway = parseFloat(document.querySelector('.fleet-card.selected').getAttribute('data-rate-oneway'));
-        const rateRound = parseFloat(document.querySelector('.fleet-card.selected').getAttribute('data-rate-round'));
-        
-        let totalFare = 0;
-        let detailsText = "";
-        let hillCharge = 0;
-
-        if(tripType === 'COIMBATORE LOCAL') {
-            if(activeCar.includes('SUV')) {
-                totalFare = 100 + (distance * 40);
-            } else {
-                totalFare = 80 + (distance * 28);
+            if (tripType === 'ROUND TRIP') {
+                const pTime = document.getElementById('time-input').value;
+                const rTime = document.getElementById('return-time-input').value;
+                if (!pTime || !rTime) {
+                    showAlert('Please select both Pickup Time and Return Time to calculate waiting charges.');
+                    return;
+                }
             }
-            
-            const minFare = Math.floor(totalFare * 0.95);
-            const maxFare = Math.ceil(totalFare);
-            
-            document.getElementById('fare-amount').innerText = `₹${minFare} ~ ₹${maxFare}`;
-            document.getElementById('fare-details').innerText = "Estimated Local Fare";
-            showWhatsAppBtn();
-            return; 
+
+            const btn = document.getElementById('btn-calculate');
+            btn.disabled = true;
+            btn.querySelector('span').textContent = 'Calculating...';
+
+            if (!window.google || !google.maps || !google.maps.DistanceMatrixService) {
+                btn.disabled = false;
+                btn.querySelector('span').textContent = 'Calculate Fare';
+                document.getElementById('manual-km-box').classList.add('visible');
+                return;
+            }
+
+            const service = new google.maps.DistanceMatrixService();
+            service.getDistanceMatrix(
+                {
+                    origins: [origin],
+                    destinations: [destination],
+                    travelMode: 'DRIVING',
+                    unitSystem: google.maps.UnitSystem.METRIC
+                },
+                function (response, status) {
+                    btn.disabled = false;
+                    btn.querySelector('span').textContent = 'Calculate Fare';
+
+                    if (
+                        status !== 'OK' ||
+                        !response ||
+                        !response.rows ||
+                        !response.rows[0] ||
+                        response.rows[0].elements[0].status !== 'OK'
+                    ) {
+                        document.getElementById('manual-km-box').classList.add('visible');
+                        showAlert('Could not auto-detect road distance for those addresses. You can enter approximate distance below.');
+                        return;
+                    }
+
+                    const distanceKm = response.rows[0].elements[0].distance.value / 1000;
+                    const durationSec = response.rows[0].elements[0].duration.value;
+                    processPricingLogic(distanceKm, durationSec, destination, tripType);
+                }
+            );
         }
 
-        const hillStations = ["ooty", "kodaikanal", "valparai", "munnar", "coonoor", "nilgiris", "yercaud"];
-        const destLower = destination.toLowerCase();
-        const isHill = hillStations.some(station => destLower.includes(station));
-        if(isHill) hillCharge = 400;
-
-        if(tripType === 'ONE WAY') {
-            const billableKm = Math.max(distance, 130);
-            totalFare = (billableKm * rateOneway) + 400 + hillCharge;
-            detailsText = `~${distance.toFixed(1)} km (Billed Min 130km) + ₹400 Bata`;
-            if(isHill) detailsText += ` + ₹400 Hill Charge`;
+        function applyManualDistance() {
+            hideAlert();
+            const km = parseFloat(document.getElementById('manual-km-input').value);
+            if (!km || km <= 0) {
+                showAlert('Please enter a valid positive distance in kilometers.');
+                return;
+            }
+            const destination = document.getElementById('drop-input').value.trim();
+            const tripType = document.getElementById('active-trip-type').value;
+            const estDurationSec = (km / 48) * 3600;
+            document.getElementById('manual-km-box').classList.remove('visible');
+            processPricingLogic(km, estDurationSec, destination, tripType);
         }
-        else if(tripType === 'ROUND TRIP') {
-            const billableKm = Math.max(distance * 2, 250);
-            totalFare = (billableKm * rateRound) + 500 + hillCharge;
-            detailsText = `~${(distance*2).toFixed(1)} km total (Billed Min 250km) + ₹500 Bata`;
-            
-            const pDate = document.getElementById('date-input').value;
-            const pTime = document.getElementById('time-input').value;
-            const rDate = document.getElementById('return-date-input').value;
-            const rTime = document.getElementById('return-time-input').value;
-            
-            const start = new Date(`${pDate}T${pTime}`);
-            const end = new Date(`${rDate}T${rTime}`);
-            const totalTripHours = (end - start) / (1000 * 60 * 60);
-            
-            if (totalTripHours > 0) {
-                const driveHours = (durationSec * 2) / 3600; 
+
+        function processPricingLogic(distance, durationSec, destination, tripType) {
+            const selectedCard = document.querySelector('.fleet-card.selected');
+            const activeCar = selectedCard.getAttribute('data-car');
+            const rateOneway = parseFloat(selectedCard.getAttribute('data-rate-oneway'));
+            const rateRound = parseFloat(selectedCard.getAttribute('data-rate-round'));
+
+            let totalFare = 0;
+            let detailsText = '';
+            let hillCharge = 0;
+
+            if (tripType === 'COIMBATORE LOCAL') {
+                totalFare = activeCar.includes('SUV')
+                    ? 100 + distance * 40
+                    : 80 + distance * 28;
+
+                const minFare = Math.floor(totalFare * 0.95);
+                const maxFare = Math.ceil(totalFare);
+
+                document.getElementById('fare-amount').textContent = `₹${minFare.toLocaleString('en-IN')} ~ ₹${maxFare.toLocaleString('en-IN')}`;
+                document.getElementById('fare-details').textContent = `Estimated Local Fare (~${distance.toFixed(1)} km · ${selectedCard.getAttribute('data-label')})`;
+                showWhatsAppBtn();
+                return;
+            }
+
+            const hillStations = ['ooty', 'kodaikanal', 'valparai', 'munnar', 'coonoor', 'nilgiris', 'yercaud'];
+            const destLower = destination.toLowerCase();
+            const isHill = hillStations.some(station => destLower.includes(station));
+            if (isHill) hillCharge = 400;
+
+            if (tripType === 'ONE WAY') {
+                const billableKm = Math.max(distance, 130);
+                totalFare = billableKm * rateOneway + 400 + hillCharge;
+                detailsText = `~${distance.toFixed(1)} km (Billed Min 130 km) + ₹400 Bata`;
+                if (isHill) detailsText += ' + ₹400 Hill Charge';
+            } else if (tripType === 'ROUND TRIP') {
+                const billableKm = Math.max(distance * 2, 250);
+                totalFare = billableKm * rateRound + 500 + hillCharge;
+                detailsText = `~${(distance * 2).toFixed(1)} km total (Billed Min 250 km) + ₹500 Bata`;
+
+                const pDate = document.getElementById('date-input').value;
+                const pTime = document.getElementById('time-input').value;
+                const rDate = document.getElementById('return-date-input').value;
+                const rTime = document.getElementById('return-time-input').value;
+
+                const start = new Date(`${pDate}T${pTime}`);
+                const end = new Date(`${rDate}T${rTime}`);
+                const totalTripHours = (end - start) / (1000 * 60 * 60);
+
+                if (totalTripHours <= 0 || isNaN(totalTripHours)) {
+                    showAlert('Return date and time must be after the pickup date and time.');
+                    resetFareUI();
+                    return;
+                }
+
+                const driveHours = (durationSec * 2) / 3600;
                 const waitingHours = totalTripHours - driveHours;
-                
                 if (waitingHours > 0) {
                     const fillableWaitHours = Math.round(waitingHours);
                     if (fillableWaitHours > 0) {
@@ -1783,72 +2501,47 @@
                         detailsText += ` + ₹${waitCharge} Wait Charge (${fillableWaitHours} hrs)`;
                     }
                 }
-            } else if (totalTripHours <= 0) {
-                alert("Return time must be after the pickup time.");
-                resetFareUI();
-                return;
+
+                if (isHill) detailsText += ' + ₹400 Hill Charge';
             }
 
-            if(isHill) detailsText += ` + ₹400 Hill Charge`;
+            document.getElementById('fare-amount').textContent = '₹' + Math.round(totalFare).toLocaleString('en-IN');
+            document.getElementById('fare-details').textContent = detailsText;
+            showWhatsAppBtn();
         }
 
-        document.getElementById('fare-amount').innerText = "₹" + Math.round(totalFare).toLocaleString('en-IN');
-        document.getElementById('fare-details').innerText = detailsText;
-        showWhatsAppBtn();
-    }
-
-    // PRESERVED UI FARE BUTTON DISPLAY HOOK
-    function showWhatsAppBtn() {
-        document.getElementById('fare-result-box').style.display = 'block';
-        document.getElementById('btn-calculate').style.display = 'none';
-        document.getElementById('btn-whatsapp').style.display = 'block';
-    }
-
-    // PRESERVED WHATSAPP STRING PREPARATION AND OUTBOUND LINK GENERATOR
-    function sendWhatsAppQuote() {
-        const type = document.getElementById('active-trip-type').value;
-        const pickup = document.getElementById('pickup-input').value || "Not specified";
-        
-        let drop = document.getElementById('drop-input').value || "Not specified";
-        if(type === 'HOURLY RENTALS') {
-            drop = document.getElementById('hours-input').value + " Hours Rental";
+        function showWhatsAppBtn() {
+            prepareWhatsAppHref();
+            document.getElementById('fare-result-box').classList.add('visible');
         }
 
-        const date = document.getElementById('date-input').value;
-        const time = document.getElementById('time-input').value;
-        const car = document.querySelector('.fleet-card.selected').getAttribute('data-car');
-        const fare = document.getElementById('fare-amount').innerText;
-        const details = document.getElementById('fare-details').innerText;
-
-        let message = `Hello Shobi Travels! 🚖\nI want to confirm a booking:\n\n*Trip Type:* ${type}\n*Pickup:* ${pickup}\n*Drop/Duration:* ${drop}\n*Date:* ${date}\n*Time:* ${time}`;
-        
-        if(type === 'ROUND TRIP') {
-            const rDate = document.getElementById('return-date-input').value;
-            const rTime = document.getElementById('return-time-input').value;
-            message += `\n*Return Date:* ${rDate}\n*Return Time:* ${rTime}`;
-        }
-        
-        message += `\n*Vehicle:* ${car}\n\n*Estimated Fare:* ${fare}\n(${details})\n\nPlease confirm my cab.`;
-        
-        window.open(`https://wa.me/918870918674?text=${encodeURIComponent(message)}`, "_blank");
-    }
-
-    // Extension-Agnostic Image Resolver - Fail-Safe for future extension changes
-    document.querySelectorAll('img').forEach(img => {
-        img.addEventListener('error', function handleError() {
-            const currentSrc = this.src;
-            if (currentSrc.endsWith('.png')) {
-                this.src = currentSrc.replace('.png', '.webp');
-            } else if (currentSrc.endsWith('.webp')) {
-                this.src = currentSrc.replace('.webp', '.jpg');
-            } else if (currentSrc.endsWith('.jpg')) {
-                this.src = currentSrc.replace('.jpg', '.jpeg');
-            } else {
-                this.onerror = null;
+        function prepareWhatsAppHref() {
+            const type = document.getElementById('active-trip-type').value;
+            const pickup = document.getElementById('pickup-input').value || 'Not specified';
+            let drop = document.getElementById('drop-input').value || 'Not specified';
+            if (type === 'HOURLY RENTALS') {
+                drop = document.getElementById('hours-input').value + ' Hours Rental';
             }
-        });
-    });
-</script>
 
+            const date = document.getElementById('date-input').value;
+            const time = document.getElementById('time-input').value;
+            const selectedCard = document.querySelector('.fleet-card.selected');
+            const car = selectedCard.getAttribute('data-car');
+            const fare = document.getElementById('fare-amount').textContent;
+            const details = document.getElementById('fare-details').textContent;
+
+            let message = `Hello Shobi Travels! 🚖\nI want to confirm a booking:\n\n*Trip Type:* ${type}\n*Pickup:* ${pickup}\n*Drop/Duration:* ${drop}\n*Date:* ${date}\n*Time:* ${time}`;
+
+            if (type === 'ROUND TRIP') {
+                const rDate = document.getElementById('return-date-input').value;
+                const rTime = document.getElementById('return-time-input').value;
+                message += `\n*Return Date:* ${rDate}\n*Return Time:* ${rTime}`;
+            }
+
+            message += `\n*Vehicle:* ${car}\n\n*Estimated Fare:* ${fare}\n(${details})\n\nPlease confirm my cab.`;
+            const waLink = document.getElementById('btn-whatsapp');
+            waLink.href = `https://wa.me/918870918674?text=${encodeURIComponent(message)}`;
+        }
+    </script>
 </body>
 </html>
