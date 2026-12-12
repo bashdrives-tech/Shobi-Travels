@@ -1033,7 +1033,140 @@
                 font-size: 1.8rem;
             }
         }
-    </style>
+    
+        /* REPLICA RECON — dark premium visual layer
+           CSS-only: existing booking and fare-calculation JavaScript remains untouched. */
+        :root {
+            color-scheme: dark;
+            --slate-900: #f4f5f7;
+            --slate-800: #e5e7eb;
+            --slate-700: #cbd5e1;
+            --slate-600: #9ca3af;
+            --slate-100: #252d3b;
+            --slate-50: #0b1019;
+            --primary-red: #ef4444;
+            --primary-red-hover: #dc2626;
+            --glow-red: rgba(239, 68, 68, 0.2);
+            --emerald-600: #059669;
+            --emerald-700: #047857;
+            --white: #121a27;
+            --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.24);
+            --shadow-lg: 0 18px 48px rgba(0, 0, 0, 0.34);
+        }
+        html { background: #080c13; scroll-behavior: smooth; }
+        body {
+            background:
+                radial-gradient(ellipse at 50% -18%, rgba(127, 29, 29, 0.22), transparent 48%),
+                linear-gradient(180deg, #0b1019 0%, #080c13 65%, #0b1019 100%);
+            color: #e5e7eb;
+        }
+        header {
+            background: rgba(17, 24, 39, 0.9);
+            border-color: rgba(248, 113, 113, 0.18);
+            box-shadow: 0 12px 34px rgba(0,0,0,.28);
+        }
+        .logo, .header-call-number, .hero h1, .fleet-title,
+        .fare-result-box h2, .highlight-card h3, .showcase-header h2,
+        .modal-title, .modal-body h4, .footer-title, .elite-title {
+            color: #f8fafc;
+        }
+        .header-call-cta, .btn-menu, .dropdown-menu, .modal-container,
+        .booking-widget, .highlight-card, .fleet-showcase, .billing-card,
+        .elite-card, .reserve-section {
+            background: #111a28;
+            color: #e5e7eb;
+            border-color: rgba(148, 163, 184, 0.16);
+        }
+        .header-call-cta { background: #151e2d; }
+        .header-call-number { color: #f8fafc; }
+        .btn-menu { color: #e5e7eb; }
+        .dropdown-menu { box-shadow: 0 18px 42px rgba(0,0,0,.42); }
+        .dropdown-item { color: #cbd5e1; }
+        .dropdown-item:hover { background: #202b3b; color: #f87171; }
+        .modal-overlay { background: rgba(0, 0, 0, .78); }
+        .modal-container { background: #121b29; }
+        .modal-close-btn { background: #263244; color: #f8fafc; }
+        .modal-title { border-bottom-color: #2a3546; }
+        .modal-body, .hero p, .highlight-card p, .fleet-price,
+        .smart-desc, .footer-text, .footer-copyright, .billing-card p {
+            color: #aab5c5;
+        }
+        .badge, .elite-badge {
+            background: rgba(239, 68, 68, .1);
+            border-color: rgba(248, 113, 113, .28);
+            color: #fca5a5;
+        }
+        .main-grid { gap: 28px; }
+        .booking-widget {
+            background: linear-gradient(155deg, #151f2e 0%, #101825 100%);
+            border-color: rgba(248, 113, 113, .2);
+            box-shadow: 0 24px 60px rgba(0,0,0,.34);
+        }
+        .tabs { background: #0b111b; }
+        .tab { color: #9ca3af; }
+        .tab.active { background: #263244; color: #fca5a5; box-shadow: 0 4px 14px rgba(0,0,0,.28); }
+        .input-group label, .fleet-header, .fare-result-box h4 { color: #aab5c5; }
+        .input-field {
+            background: #0b111b;
+            color: #f8fafc;
+            border-color: #344155;
+        }
+        .input-field::placeholder { color: #718096; }
+        .input-field:focus { background: #101a28; border-color: #f87171; }
+        .gps-btn { color: #aab5c5; }
+        .fleet-card {
+            background: #0e1724;
+            border-color: #2b3749;
+        }
+        .fleet-card.selected {
+            background: rgba(239, 68, 68, .09);
+            border-color: #ef4444;
+            box-shadow: 0 0 0 1px rgba(239,68,68,.16);
+        }
+        .fare-result-box {
+            background: #0c1420;
+            border-color: rgba(248,113,113,.24);
+        }
+        .fare-result-box p { color: #aab5c5; }
+        .highlight-card { box-shadow: 0 12px 30px rgba(0,0,0,.2); }
+        .fleet-showcase {
+            background: #0d1420;
+            border-top-color: #253144;
+            border-bottom-color: #253144;
+        }
+        .billing-transparency, .smart-travel-section { color: #e5e7eb; }
+        .billing-card, .elite-card {
+            box-shadow: 0 12px 30px rgba(0,0,0,.22);
+        }
+        .billing-card-icon, .check-icon { color: #f87171; }
+        .check-item { color: #cbd5e1; }
+        .reserve-section {
+            background: linear-gradient(135deg, #151e2d, #0e1521);
+            border: 1px solid rgba(248,113,113,.18);
+        }
+        .footer-grid { border-color: #263244; }
+        footer { background: #080c13; color: #cbd5e1; }
+        .footer-links a { color: #aab5c5; }
+        .footer-links a:hover { color: #fca5a5; }
+        .fixed-bottom {
+            background: rgba(12, 18, 28, .96);
+            border-top: 1px solid #2b3749;
+            box-shadow: 0 -10px 28px rgba(0,0,0,.28);
+        }
+        button, a, .fleet-card, .tab { -webkit-tap-highlight-color: transparent; }
+        :focus-visible { outline: 2px solid #f87171; outline-offset: 3px; }
+        @media (max-width: 768px) {
+            .app-wrapper { padding-left: 14px; padding-right: 14px; }
+            header { background: rgba(17,24,39,.96); }
+            .hero { padding-top: 44px; }
+            .booking-widget { padding: 22px 16px; }
+            .fixed-bottom { backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+        }
+
+        </style>
 </head>
 <body>
 
