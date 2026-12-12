@@ -779,11 +779,11 @@
             display: flex;
             flex-direction: column;
             justify-content: space-between;
-            background: linear-gradient(180deg, #161b26 0%, #10141d 100%);
+            background: #121722;
             border: 1px solid var(--border-hairline);
             border-bottom: 3px solid transparent;
             border-radius: 16px;
-            padding: 22px 22px 20px;
+            padding: 0;
             cursor: pointer;
             overflow: hidden;
             transition: transform 200ms var(--ease-out), border-color 200ms var(--ease-out), box-shadow 200ms var(--ease-out);
@@ -792,14 +792,15 @@
         .vehicle-card::before {
             content: "";
             position: absolute;
-            top: -10%;
+            top: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 85%;
-            height: 62%;
+            width: 90%;
+            height: 60%;
             background: radial-gradient(ellipse at center, rgba(220, 38, 38, 0.16) 0%, rgba(220, 38, 38, 0) 70%);
             pointer-events: none;
             opacity: 0.65;
+            z-index: 2;
             transition: opacity 200ms var(--ease-out);
         }
 
@@ -822,28 +823,39 @@
         .vehicle-visual {
             position: relative;
             z-index: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            height: 168px;
-            margin-bottom: 14px;
+            width: 100%;
+            height: 215px;
+            overflow: hidden;
+            background: #0f131c;
+        }
+
+        .vehicle-visual::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            background:
+                linear-gradient(180deg, #121722 0%, rgba(18, 23, 34, 0) 24%, rgba(18, 23, 34, 0) 62%, #121722 100%),
+                radial-gradient(ellipse at 50% 56%, transparent 54%, rgba(18, 23, 34, 0.78) 100%);
         }
 
         .vehicle-visual img {
-            max-width: 92%;
-            max-height: 156px;
-            object-fit: contain;
-            filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.55));
-            transition: transform 250ms var(--ease-out);
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center 62%;
+            display: block;
+            transition: transform 280ms var(--ease-out);
         }
 
         .vehicle-card:hover .vehicle-visual img {
-            transform: scale(1.03);
+            transform: scale(1.04);
         }
 
         .vehicle-info {
             position: relative;
-            z-index: 1;
+            z-index: 2;
+            padding: 14px 22px 20px;
         }
 
         .vehicle-header-row {
@@ -1749,7 +1761,7 @@
                      onclick="selectFleet(this)" onkeydown="if(event.key==='Enter'||event.key===' ') {event.preventDefault(); selectFleet(this);}"
                      data-car="Prime Sedan" data-label="Sedan / Mini" data-rate-oneway="14" data-rate-round="13">
                     <div class="vehicle-visual">
-                        <img src="sedan.png" alt="Sedan / Mini - Dzire, Etios, Amaze or Similar" referrerpolicy="no-referrer">
+                        <img src="/src/assets/images/fleet_maruti_dzire_1797094474740.jpg" alt="Maruti Suzuki Dzire - Sedan / Mini" referrerpolicy="no-referrer">
                     </div>
                     <div class="vehicle-info">
                         <div class="vehicle-header-row">
@@ -1790,7 +1802,7 @@
                      onclick="selectFleet(this)" onkeydown="if(event.key==='Enter'||event.key===' ') {event.preventDefault(); selectFleet(this);}"
                      data-car="Comfort SUV" data-label="SUV" data-rate-oneway="19" data-rate-round="18">
                     <div class="vehicle-visual">
-                        <img src="suv.png" alt="SUV - Ertiga, Carens or Similar" referrerpolicy="no-referrer">
+                        <img src="/src/assets/images/fleet_maruti_ertiga_1797094474502.jpg" alt="Maruti Suzuki Ertiga - SUV" referrerpolicy="no-referrer">
                     </div>
                     <div class="vehicle-info">
                         <div class="vehicle-header-row">
@@ -1831,7 +1843,7 @@
                      onclick="selectFleet(this)" onkeydown="if(event.key==='Enter'||event.key===' ') {event.preventDefault(); selectFleet(this);}"
                      data-car="Premium SUV" data-label="Premium SUV" data-rate-oneway="25" data-rate-round="24">
                     <div class="vehicle-visual">
-                        <img src="premium-suv.webp" alt="Premium SUV - Innova Crysta or Similar" referrerpolicy="no-referrer">
+                        <img src="/src/assets/images/fleet_toyota_innova_crysta_1797094476515.jpg" alt="Toyota Innova Crysta - Premium SUV" referrerpolicy="no-referrer">
                     </div>
                     <div class="vehicle-info">
                         <div class="vehicle-header-row">
