@@ -1166,47 +1166,208 @@
             *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
         }
 
-        </style>
+        
+/* SHOBI TRAVELS — reference-led premium homepage */
+:root{--slate-900:#070b12;--slate-800:#101722;--slate-700:#1b2632;--slate-600:#aeb8c5;--slate-100:#27313d;--slate-50:#0b1119;--primary-red:#ed263b;--primary-red-hover:#c9182d;--white:#f8fafc;--glow-red:rgba(237,38,59,.22);--shadow-md:0 12px 30px rgba(0,0,0,.24);--shadow-lg:0 20px 50px rgba(0,0,0,.36)}
+html{background:#080d14;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 78% 8%,rgba(65,83,101,.18),transparent 35%),#080d14;color:#f7f8fa}
+.app-wrapper{max-width:1440px;padding:0 4.5%;overflow:visible}
+.site-header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:15px 20px;margin:0;border:0;border-bottom:1px solid rgba(255,255,255,.08);border-radius:0;background:rgba(7,11,18,.96);box-shadow:none;position:relative;top:auto}
+.brand-lockup{display:flex;align-items:center;gap:12px;color:#fff;text-decoration:none;min-width:260px}
+.brand-mark{width:48px;height:34px;border-top:4px solid var(--primary-red);border-radius:70% 70% 0 0;display:grid;place-items:center;color:var(--primary-red);font-size:0;font-weight:900;position:relative}
+.brand-mark:after{content:"";position:absolute;width:42px;height:10px;border-bottom:3px solid var(--primary-red);border-radius:50%;bottom:2px}
+.brand-wordmark{display:flex;flex-direction:column;line-height:1}
+.brand-wordmark strong{font-size:1.35rem;font-style:italic;letter-spacing:-.04em;color:#fff}
+.brand-wordmark em{color:var(--primary-red);font-style:italic}
+.brand-wordmark small{font-size:.58rem;letter-spacing:.12em;color:#c1c7d0;margin-top:7px}
+.primary-nav{display:flex;align-items:center;justify-content:center;gap:clamp(14px,2.5vw,38px);flex:1}
+.primary-nav a{color:#f5f6f8;text-decoration:none;font-weight:600;font-size:.91rem;padding:14px 0;white-space:nowrap;position:relative}
+.primary-nav a.active:after{content:"";height:4px;border-radius:4px;background:var(--primary-red);position:absolute;bottom:0;left:0;right:0}
+.primary-nav a span{color:#aeb8c5}
+.header-actions{display:flex;align-items:center;gap:12px}
+.header-call-cta{display:flex;flex-direction:row;align-items:center;gap:10px;border:1px solid var(--primary-red);border-radius:30px;background:rgba(237,38,59,.1);padding:10px 20px;text-decoration:none;animation:none}
+.call-symbol{font-size:1.1rem;color:#fff}
+.header-call-number{color:#fff;font-size:1.05rem;font-weight:800}
+.btn-menu{background:#161e29;color:#fff;border-color:#303b48}
+.hero-premium{position:relative;isolation:isolate;min-height:330px;margin:0 -4.5%;padding:42px 5% 34px;text-align:left;display:flex;align-items:center;overflow:hidden;background:#0a1018}
+.hero-backdrop{position:absolute;inset:0;z-index:-2;background:linear-gradient(90deg,rgba(7,11,18,.98) 0%,rgba(7,11,18,.88) 32%,rgba(7,11,18,.18) 68%,rgba(7,11,18,.1) 100%),linear-gradient(0deg,rgba(7,11,18,.55),transparent 40%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=2000&q=85') center 48%/cover}
+.hero-copy{position:relative;z-index:2;max-width:620px}
+.hero-kicker{color:#e7eaf0;font-size:1.05rem;margin-bottom:10px}
+.pin-dot{color:var(--primary-red);font-size:1.2rem;margin-right:7px}
+.hero-premium h1{font-size:clamp(2.8rem,5vw,4.3rem);font-weight:850;line-height:1.02;letter-spacing:-.045em;color:#fff;margin:0 0 16px}
+.hero-premium h1 span{color:var(--primary-red)}
+.hero-premium .hero-services{font-size:1rem;color:#d2d7df;margin:0;max-width:none}
+.hero-services b{color:var(--primary-red);padding:0 7px}
+.hero-promises{display:flex;flex-wrap:wrap;gap:26px;margin-top:24px;color:var(--primary-red);font-size:1.2rem}
+.hero-promises span{display:flex;align-items:center;gap:9px}
+.hero-promises b{font-size:.9rem;color:#f7f8fa;font-weight:600}
+.hero-car{position:absolute;z-index:1;right:4%;bottom:5px;width:min(43%,590px);height:250px;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 22px 20px rgba(0,0,0,.5))}
+.main-grid{display:block;margin:0 0 26px}
+.booking-widget{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:12px 14px;align-items:end;background:linear-gradient(145deg,#121b26,#0c131c);border:1px solid rgba(255,255,255,.12);border-radius:24px;padding:18px 20px 20px;box-shadow:0 18px 42px rgba(0,0,0,.32);position:relative;z-index:4;margin-top:-2px}
+.tabs-container{display:contents}
+.tabs.main-tabs{display:contents}
+.tab{grid-column:span 3;background:#1a2531;color:#e8edf4;border-radius:9px;padding:13px 8px;font-size:.86rem;text-transform:none;box-shadow:none}
+.tab.active{background:linear-gradient(135deg,#f02b40,#c9162c);color:#fff;box-shadow:0 8px 18px rgba(237,38,59,.2)}
+.booking-widget>.input-group{grid-column:span 3;margin:0}
+.booking-widget>.input-row{grid-column:span 6;margin:0;gap:12px}
+.booking-widget>.input-row .input-group{margin:0}
+.booking-widget>.fleet-header{grid-column:1/-1;margin:4px 0 -4px;color:#cbd4df}
+.booking-widget>.fleet-grid{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;gap:12px}
+.booking-widget>.fare-result-box{grid-column:1/-1;margin:0}
+.booking-widget>.booking-cta-row{grid-column:1/-1;margin:0}
+.input-group label{color:#d5dce5;font-size:.72rem}
+.input-field{background:#1a2531;color:#fff;border:1px solid #34404d;border-radius:9px;padding:13px 14px}
+.input-field::placeholder{color:#8e9baa}
+.input-field:focus{background:#202c39;border-color:var(--primary-red)}
+.gps-btn{color:#dce3eb}
+.fleet-header{font-size:.72rem}
+.fleet-card{background:#17212c;border-color:#35404d;color:#fff;border-radius:12px;padding:12px}
+.fleet-card.selected{background:#211b25;border:1px solid var(--primary-red)}
+.fleet-title,.fleet-card.selected .fleet-title{color:#fff;font-size:.83rem}
+.fleet-price{color:#b8c3d0}
+.fleet-card img{height:52px;max-width:100%;object-fit:contain}
+.fleet-card.full-width{grid-column:auto;display:block;text-align:center;padding:12px}
+.fleet-card.full-width .fleet-info-block{display:block}
+.fleet-card.full-width img{height:52px}
+.fleet-card.full-width .fleet-info-block>div{text-align:center!important}
+.fare-result-box{background:#111c27;color:#fff;border-color:rgba(237,38,59,.35)}
+.fare-result-box h2{color:#fff}
+.booking-cta-row{gap:10px}
+.btn-calc{background:var(--primary-red)}
+.btn-wa{background:#087e60}
+.details-panel{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0}
+.highlight-card{background:#111a25;border:1px solid #293544;color:#fff;border-radius:14px}
+.highlight-card h3{color:#fff}
+.highlight-card p{color:#aeb8c5}
+.fleet-showcase{background:transparent;border:0;padding:26px 0 34px}
+.showcase-header{text-align:left;margin-bottom:20px}
+.showcase-header h2{font-size:2rem;color:#fff}
+.showcase-header h2:after{content:"";display:inline-block;width:0}
+.showcase-header p{color:#b8c2ce}
+.elite-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.elite-card{background:linear-gradient(160deg,#1a2530,#0e151e);border:1px solid #34404c;border-radius:17px;padding:18px 18px 16px;gap:10px;box-shadow:0 16px 32px rgba(0,0,0,.24);overflow:hidden}
+.elite-img-box{min-height:150px;padding:4px}
+.elite-img-box img{max-width:100%;width:100%;height:150px;max-height:150px;object-fit:contain;filter:drop-shadow(0 10px 12px rgba(0,0,0,.45))}
+.elite-badge{background:var(--primary-red);top:14px;left:14px}
+.elite-meta-row{border-color:#35404c;align-items:center}
+.elite-title{color:#fff;font-size:1.05rem}
+.elite-verified{color:#aeb8c5}
+.elite-price-val{color:#ff4355}
+.elite-price-lbl{color:#aeb8c5}
+.elite-btn{border-radius:8px}
+.billing-transparency,.smart-travel-section,.reserve-section{background:#101923;color:#f5f7fa;border:1px solid #293542;border-radius:18px;margin:22px 0;padding:28px}
+.billing-card,.check-item{background:#17222e;border-color:#34404d;color:#fff}
+.billing-card h3,.check-content h4,.smart-travel-section h2,.reserve-section h2{color:#fff}
+.billing-card p,.check-content p,.smart-desc,.reserve-section p{color:#b6c0cc}
+footer{background:#070b12;color:#fff;border-top:1px solid #27313d;margin:30px -4.5% 0;padding:32px 4.5%}
+.footer-text,.footer-copyright,.footer-links button{color:#aeb8c5}
+.footer-title,.footer-logo{color:#fff}
+.fixed-bottom{background:rgba(7,11,18,.94);border-top:1px solid #303b48}
+.modal-container{background:#111b26;color:#fff}
+.modal-title,.modal-body h4{color:#fff}
+.modal-body{color:#c1cad4}
+.modal-close-btn{background:#253140;color:#fff}
+@media(max-width:900px){
+ .app-wrapper{padding:0 18px}
+ .site-header{padding:12px 0;flex-wrap:wrap}
+ .brand-lockup{min-width:0}
+ .primary-nav{order:3;flex-basis:100%;justify-content:space-between;gap:12px;overflow-x:auto}
+ .primary-nav a{font-size:.78rem;padding:9px 0}
+ .hero-premium{margin:0 -18px;padding:34px 22px 28px;min-height:360px}
+ .hero-car{right:-2%;width:52%;height:190px;opacity:.9}
+ .hero-copy{max-width:58%}
+ .hero-premium h1{font-size:clamp(2.4rem,7vw,3.6rem)}
+ .booking-widget{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .tab{grid-column:span 3}
+ .booking-widget>.input-group{grid-column:span 3}
+ .booking-widget>.input-row{grid-column:span 6}
+ .booking-widget>.fleet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .elite-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:600px){
+ .app-wrapper{padding:0 14px}
+ .site-header{gap:10px}
+ .brand-mark{width:36px}
+ .brand-wordmark strong{font-size:1rem}
+ .brand-wordmark small{font-size:.45rem;letter-spacing:.08em}
+ .header-call-cta{padding:9px 12px;gap:6px}
+ .header-call-number{font-size:.82rem}
+ .btn-menu{width:34px;height:34px}
+ .primary-nav{gap:17px;justify-content:flex-start}
+ .hero-premium{margin:0 -14px;min-height:420px;padding:28px 18px 190px;align-items:flex-start}
+ .hero-backdrop{background-position:58% center;background-image:linear-gradient(180deg,rgba(7,11,18,.86) 0%,rgba(7,11,18,.6) 46%,rgba(7,11,18,.15) 100%),url('https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=80')}
+ .hero-copy{max-width:100%}
+ .hero-premium h1{font-size:2.75rem}
+ .hero-premium .hero-services{font-size:.82rem;line-height:1.7}
+ .hero-services b{padding:0 3px}
+ .hero-promises{gap:10px 16px;margin-top:15px}
+ .hero-promises b{font-size:.72rem}
+ .hero-car{width:78%;height:185px;right:2%;bottom:0}
+ .booking-widget{grid-template-columns:repeat(2,minmax(0,1fr));padding:14px;border-radius:17px;gap:10px}
+ .tab{grid-column:span 1;padding:12px 5px;font-size:.72rem}
+ .booking-widget>.input-group{grid-column:1/-1}
+ .booking-widget>.input-row{grid-column:1/-1;display:flex}
+ .booking-widget>.input-row .input-group{min-width:0}
+ .booking-widget>.fleet-header,.booking-widget>.fleet-grid,.booking-widget>.fare-result-box,.booking-widget>.booking-cta-row{grid-column:1/-1}
+ .booking-widget>.fleet-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}
+ .fleet-card{padding:9px 5px}
+ .fleet-card img,.fleet-card.full-width img{height:38px}
+ .fleet-title{font-size:.65rem}
+ .fleet-price{font-size:.58rem}
+ .booking-cta-row{flex-wrap:wrap}
+ .btn-calc,.btn-wa{min-height:46px}
+ .details-panel{grid-template-columns:1fr}
+ .elite-grid{grid-template-columns:1fr}
+ .elite-img-box img{height:170px;max-height:170px}
+ .showcase-header h2{font-size:1.7rem}
+ .billing-transparency,.smart-travel-section,.reserve-section{padding:20px 16px}
+ footer{margin-left:-14px;margin-right:-14px;padding:28px 14px}
+}
+
+</style>
 </head>
 <body>
 
 <div class="app-wrapper">
 
-    <!-- Header Block featuring the requested call CTA container -->
-    <header>
-        <div class="logo">
-            <div class="logo-icon">
-                <svg viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zm11 0c-.83 0-1.5-.67-1.5-1s.67-1.5 1.5-1.5 1.5.67 1.5 1.5-.67 1.5-1.5 1.5zM5 10l1.5-4.5h11L19 10H5z"/>
-                </svg>
-            </div>
-            SHOBI TRAVELS
+    <!-- Premium Shobi Travels navigation -->
+    <header class="site-header">
+      <a class="brand-lockup" href="#" aria-label="Shobi Travels home">
+        <span class="brand-mark" aria-hidden="true">ST</span>
+        <span class="brand-wordmark"><strong>SHOBI <em>TRAVELS</em></strong><small>TAXI &amp; CAB SERVICE&nbsp; | &nbsp;COIMBATORE</small></span>
+      </a>
+      <nav class="primary-nav" aria-label="Main navigation">
+        <a class="active" href="#">Home</a>
+        <a href="#services">Services <span>⌄</span></a>
+        <a href="#fleet">Fleet</a>
+        <a href="#booking-anchor">Fare Calculator</a>
+        <a href="#about">About</a>
+        <a href="#contact">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <a href="tel:+918870918674" class="header-call-cta"><span class="call-symbol">☎</span><span class="header-call-number">88709 18674</span></a>
+        <button class="icon-btn btn-menu" onclick="toggleThreeDotMenu(event)" aria-label="Open information menu" aria-haspopup="true">⋮</button>
+        <div class="dropdown-menu" id="threeDotDropdown">
+          <button class="dropdown-item" onclick="openModal('faqModal')">Frequently Asked Questions</button>
+          <button class="dropdown-item" onclick="openModal('privacyModal')">Privacy Policy</button>
+          <button class="dropdown-item" onclick="openModal('cancellationModal')">Cancellation Policy</button>
+          <button class="dropdown-item" onclick="openModal('termsModal')">Terms of Service</button>
         </div>
-        <div class="header-actions">
-            <!-- Animated call element linking direct cellular dial -->
-            <a href="tel:+918870918674" class="header-call-cta" aria-label="Click here to call Shobi Travels">
-                <span class="header-call-label">Click Here To Call</span>
-                <span class="header-call-number">+91 88709 18674</span>
-            </a>
-            
-            <!-- Three-Dot Compliance Menu Button -->
-            <button class="icon-btn btn-menu" onclick="toggleThreeDotMenu(event)" aria-label="Open information menu" aria-haspopup="true">⋮</button>
-            
-            <!-- Absolute Popover Dropdown Containing All Policies & FAQs -->
-            <div class="dropdown-menu" id="threeDotDropdown">
-                <button class="dropdown-item" onclick="openModal('faqModal')">Frequently Asked Questions</button>
-                <button class="dropdown-item" onclick="openModal('privacyModal')">Privacy Policy</button>
-                <button class="dropdown-item" onclick="openModal('cancellationModal')">Cancellation Policy</button>
-                <button class="dropdown-item" onclick="openModal('termsModal')">Terms of Service</button>
-            </div>
-        </div>
+      </div>
     </header>
 
-    <!-- NEW COMPLIANT HERO SECTION -->
-    <section class="hero" id="booking-anchor">
-        <div class="badge">Coimbatore Local & Intercity Taxi Service</div>
-        <h1>Travel Across Coimbatore <br><span>With Confidence</span></h1>
-        <p>Instant local rides and comfortable outstation drops with transparent pricing.</p>
+    <!-- Reference-led cinematic hero -->
+    <section class="hero hero-premium" id="about">
+      <div class="hero-backdrop" aria-hidden="true"></div>
+      <div class="hero-copy">
+        <div class="hero-kicker"><span class="pin-dot">●</span> Taxi Service in Coimbatore</div>
+        <h1>Your Journey.<br>Our <span>Priority.</span></h1>
+        <p class="hero-services">Local <b>|</b> Outstation <b>|</b> Airport <b>|</b> One Way <b>|</b> Hourly Rental</p>
+        <div class="hero-promises">
+          <span>♢ <b>Verified Drivers</b></span><span>▱ <b>Comfortable Cabs</b></span><span>◷ <b>24/7 Support</b></span>
+        </div>
+      </div>
+      <img class="hero-car" src="sedan.png" alt="Shobi Travels sedan taxi">
     </section>
 
     <!-- MAIN TWO-COLUMN BOOKING AND DETAILS INTERFACE -->
