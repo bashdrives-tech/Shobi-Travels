@@ -1,0 +1,10 @@
+{
+  "name": "Shobi Travels",
+  "description": "Coimbatore local and outstation taxi booking service with transparent fare calculation and verified fleet options.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
